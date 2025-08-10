@@ -322,6 +322,7 @@ class Output:
 
                 if description:
                     cls.console.print("Description:", description)
+                    cls.console.print()
 
         except ValidationError as e:
             Console().print(e.errors())
