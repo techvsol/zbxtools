@@ -1,6 +1,6 @@
 
 class ClickHelp:
-    help: str = "Обертка cli над библиотекой zabbix-utils"
+    help: str = "Командный интерфейс для zabbix utils"
     start: str = "Старт приложения"
     #
     usergroup: str = "Группы пользователей"

@@ -6,7 +6,7 @@ __maintainer__ = 'Fedorov Mikhail'
 __email__ = 'jwvsol@yandex.ru'
 __license__ = 'MIT'
 __version__ = '0.1'
-__doc__ = 'Обертка cli над библиотекой zabbix-utils'
+__doc__ = 'cli zabbix utils'
 
 
 __all__ = (
