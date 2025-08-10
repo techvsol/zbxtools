@@ -63,7 +63,6 @@ help() {
     printf "${IBlue}\n"
     echo " $cmd --install                   | Установка"
     printf ${Green}
-    echo " $cmd --start                     | Старт"
     printf ${IYellow}
     echo " $cmd --remove                    | Удаление"
     echo " $cmd --check                     | Проверка"
