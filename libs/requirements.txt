@@ -1,0 +1,13 @@
+#
+pycodestyle==2.14.0
+pyflakes==3.4.0
+# pyinstaller
+#
+click==8.2.1
+environs==14.3.0
+rich==14.1.0
+rich-click==1.8.9
+pydantic==2.11.7
+zabbix-utils==2.0.3
+PyYAML==6.0.2
+#

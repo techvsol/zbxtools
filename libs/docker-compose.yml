@@ -1,0 +1,49 @@
+services:
+
+    zabbix-agent:
+      container_name: zabbix-agent
+      image: zabbix/zabbix-agent2:alpine-7.4-latest
+      restart: unless-stopped
+      privileged: true
+      ports:
+        - 10050:10050
+      env_file:
+        - .env
+      volumes:
+        - /etc/localtime:/etc/localtime:ro
+      logging:
+        driver: journald
+
+    zabbix-db:
+      container_name: zabbix-db
+      image: postgres:17-alpine
+      restart: unless-stopped
+      env_file:
+        - .env
+      volumes:
+        - /etc/localtime:/etc/localtime:ro
+        - /var/data/zabbixdb:/var/lib/postgresql/data
+      logging:
+        driver: journald
+
+    zabbix-server:
+      container_name: zabbix-server
+      image: zabbix/zabbix-server-pgsql:alpine-7.4-latest
+      restart: unless-stopped
+      ports:
+        - 10051:10051
+      env_file:
+        - .env
+      logging:
+        driver: journald
+
+    zabbix-web:
+      container_name: zabbix-web
+      image: zabbix/zabbix-web-nginx-pgsql:alpine-7.4-latest
+      restart: unless-stopped
+      ports:
+        - 80:8080
+      env_file:
+        - .env
+      logging:
+        driver: journald

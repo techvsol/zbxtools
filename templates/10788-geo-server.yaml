@@ -1,0 +1,1598 @@
+zabbix_export:
+  template_groups:
+  - name: Templates/Geo Monitoring
+    uuid: ae8b32e5ef6640c89ab3a146d4ab6c75
+  templates:
+  - dashboards:
+    - name: Geo Server
+      pages:
+      - widgets:
+        - fields:
+          - name: columns.0.data
+            type: INTEGER
+            value: '3'
+          - name: columns.0.item
+            type: STRING
+            value: ''
+          - name: columns.0.name
+            type: STRING
+            value: НАЗВАНИЕ
+          - name: columns.0.text
+            type: STRING
+            value: '{$GEOSERVICE}'
+          - name: columns.1.data
+            type: INTEGER
+            value: '1'
+          - name: columns.1.display
+            type: INTEGER
+            value: '3'
+          - name: columns.1.item
+            type: STRING
+            value: container_stats.geoservice.cpu_usage
+          - name: columns.1.max
+            type: STRING
+            value: '100'
+          - name: columns.1.min
+            type: STRING
+            value: '0'
+          - name: columns.1.name
+            type: STRING
+            value: ПРОЦЕССОР
+          - name: columns.1.text
+            type: STRING
+            value: ''
+          - name: columns.2.data
+            type: INTEGER
+            value: '1'
+          - name: columns.2.item
+            type: STRING
+            value: container_stats.geoservice.memory.pusage
+          - name: columns.2.name
+            type: STRING
+            value: ПАМЯТЬ
+          - name: columns.2.text
+            type: STRING
+            value: ''
+          - name: columns.3.data
+            type: INTEGER
+            value: '1'
+          - name: columns.3.item
+            type: STRING
+            value: container_stats.geoservice.memory.usage
+          - name: columns.3.name
+            type: STRING
+            value: ИСПОЛЬЗУЕМАЯ
+          - name: columns.3.text
+            type: STRING
+            value: ''
+          - name: columns.4.data
+            type: INTEGER
+            value: '1'
+          - name: columns.4.item
+            type: STRING
+            value: container_stats.geoservice.memory.limit
+          - name: columns.4.name
+            type: STRING
+            value: ЛИМИТ
+          - name: columns.4.text
+            type: STRING
+            value: ''
+          - name: columnsthresholds.1.color.0
+            type: STRING
+            value: 388E3C
+          - name: columnsthresholds.1.color.1
+            type: STRING
+            value: AFB42B
+          - name: columnsthresholds.1.color.2
+            type: STRING
+            value: FBC02D
+          - name: columnsthresholds.1.color.3
+            type: STRING
+            value: F57C00
+          - name: columnsthresholds.1.color.4
+            type: STRING
+            value: E64A19
+          - name: columnsthresholds.1.threshold.0
+            type: STRING
+            value: '0'
+          - name: columnsthresholds.1.threshold.1
+            type: STRING
+            value: '20'
+          - name: columnsthresholds.1.threshold.2
+            type: STRING
+            value: '40'
+          - name: columnsthresholds.1.threshold.3
+            type: STRING
+            value: '60'
+          - name: columnsthresholds.1.threshold.4
+            type: STRING
+            value: '80'
+          - name: reference
+            type: STRING
+            value: TZVZS
+          hide_header: 'YES'
+          name: GEOSERVICE
+          type: tophosts
+          width: '23'
+        - fields:
+          - name: columns.0.data
+            type: INTEGER
+            value: '3'
+          - name: columns.0.item
+            type: STRING
+            value: ''
+          - name: columns.0.name
+            type: STRING
+            value: НАЗВАНИЕ
+          - name: columns.0.text
+            type: STRING
+            value: '{$MQTTDB}'
+          - name: columns.1.data
+            type: INTEGER
+            value: '1'
+          - name: columns.1.display
+            type: INTEGER
+            value: '3'
+          - name: columns.1.item
+            type: STRING
+            value: container_stats.mqttdb.cpu_usage
+          - name: columns.1.max
+            type: STRING
+            value: '100'
+          - name: columns.1.min
+            type: STRING
+            value: '0'
+          - name: columns.1.name
+            type: STRING
+            value: ПРОЦЕССОР
+          - name: columns.1.text
+            type: STRING
+            value: ''
+          - name: columns.2.data
+            type: INTEGER
+            value: '1'
+          - name: columns.2.item
+            type: STRING
+            value: container_stats.mqttdb.memory.pusage
+          - name: columns.2.name
+            type: STRING
+            value: ПАМЯТЬ
+          - name: columns.2.text
+            type: STRING
+            value: ''
+          - name: columns.3.data
+            type: INTEGER
+            value: '1'
+          - name: columns.3.item
+            type: STRING
+            value: container_stats.mqttdb.memory.usage
+          - name: columns.3.name
+            type: STRING
+            value: ИСПОЛЬЗУЕМАЯ
+          - name: columns.3.text
+            type: STRING
+            value: ''
+          - name: columns.4.data
+            type: INTEGER
+            value: '1'
+          - name: columns.4.item
+            type: STRING
+            value: container_stats.mqttdb.memory.limit
+          - name: columns.4.name
+            type: STRING
+            value: ЛИМИТ
+          - name: columns.4.text
+            type: STRING
+            value: ''
+          - name: columnsthresholds.1.color.0
+            type: STRING
+            value: 388E3C
+          - name: columnsthresholds.1.color.1
+            type: STRING
+            value: AFB42B
+          - name: columnsthresholds.1.color.2
+            type: STRING
+            value: FBC02D
+          - name: columnsthresholds.1.color.3
+            type: STRING
+            value: F57C00
+          - name: columnsthresholds.1.color.4
+            type: STRING
+            value: E64A19
+          - name: columnsthresholds.1.threshold.0
+            type: STRING
+            value: '0'
+          - name: columnsthresholds.1.threshold.1
+            type: STRING
+            value: '20'
+          - name: columnsthresholds.1.threshold.2
+            type: STRING
+            value: '40'
+          - name: columnsthresholds.1.threshold.3
+            type: STRING
+            value: '60'
+          - name: columnsthresholds.1.threshold.4
+            type: STRING
+            value: '80'
+          - name: reference
+            type: STRING
+            value: LBPQP
+          hide_header: 'YES'
+          name: MQTTDB
+          type: tophosts
+          width: '23'
+          y: '2'
+        - fields:
+          - name: columns.0.data
+            type: INTEGER
+            value: '3'
+          - name: columns.0.item
+            type: STRING
+            value: ''
+          - name: columns.0.name
+            type: STRING
+            value: НАЗВАНИЕ
+          - name: columns.0.text
+            type: STRING
+            value: '{$RABBITMQ}'
+          - name: columns.1.data
+            type: INTEGER
+            value: '1'
+          - name: columns.1.display
+            type: INTEGER
+            value: '3'
+          - name: columns.1.item
+            type: STRING
+            value: container_stats.rabbitmq-db.cpu_usage
+          - name: columns.1.max
+            type: STRING
+            value: '100'
+          - name: columns.1.min
+            type: STRING
+            value: '0'
+          - name: columns.1.name
+            type: STRING
+            value: ПРОЦЕССОР
+          - name: columns.1.text
+            type: STRING
+            value: ''
+          - name: columns.2.data
+            type: INTEGER
+            value: '1'
+          - name: columns.2.item
+            type: STRING
+            value: container_stats.rabbitmq-db.memory.pusage
+          - name: columns.2.name
+            type: STRING
+            value: ПАМЯТЬ
+          - name: columns.2.text
+            type: STRING
+            value: ''
+          - name: columns.3.data
+            type: INTEGER
+            value: '1'
+          - name: columns.3.item
+            type: STRING
+            value: container_stats.rabbitmq-db.memory.usage
+          - name: columns.3.name
+            type: STRING
+            value: ИСПОЛЬЗУЕМАЯ
+          - name: columns.3.text
+            type: STRING
+            value: ''
+          - name: columns.4.data
+            type: INTEGER
+            value: '1'
+          - name: columns.4.item
+            type: STRING
+            value: container_stats.rabbitmq-db.memory.limit
+          - name: columns.4.name
+            type: STRING
+            value: ЛИМИТ
+          - name: columns.4.text
+            type: STRING
+            value: ''
+          - name: columnsthresholds.1.color.0
+            type: STRING
+            value: 388E3C
+          - name: columnsthresholds.1.color.1
+            type: STRING
+            value: AFB42B
+          - name: columnsthresholds.1.color.2
+            type: STRING
+            value: FBC02D
+          - name: columnsthresholds.1.color.3
+            type: STRING
+            value: F57C00
+          - name: columnsthresholds.1.color.4
+            type: STRING
+            value: E64A19
+          - name: columnsthresholds.1.threshold.0
+            type: STRING
+            value: '0'
+          - name: columnsthresholds.1.threshold.1
+            type: STRING
+            value: '20'
+          - name: columnsthresholds.1.threshold.2
+            type: STRING
+            value: '40'
+          - name: columnsthresholds.1.threshold.3
+            type: STRING
+            value: '60'
+          - name: columnsthresholds.1.threshold.4
+            type: STRING
+            value: '80'
+          - name: reference
+            type: STRING
+            value: MQVTT
+          hide_header: 'YES'
+          name: RABBITMQ
+          type: tophosts
+          width: '23'
+          y: '4'
+        - fields:
+          - name: columns.0.data
+            type: INTEGER
+            value: '3'
+          - name: columns.0.item
+            type: STRING
+            value: ''
+          - name: columns.0.name
+            type: STRING
+            value: НАЗВАНИЕ
+          - name: columns.0.text
+            type: STRING
+            value: '{$GEOSERVICEDB}'
+          - name: columns.1.data
+            type: INTEGER
+            value: '1'
+          - name: columns.1.display
+            type: INTEGER
+            value: '3'
+          - name: columns.1.item
+            type: STRING
+            value: container_stats.geoservice-db.cpu_usage
+          - name: columns.1.max
+            type: STRING
+            value: '100'
+          - name: columns.1.min
+            type: STRING
+            value: '0'
+          - name: columns.1.name
+            type: STRING
+            value: ПРОЦЕССОР
+          - name: columns.1.text
+            type: STRING
+            value: ''
+          - name: columns.2.data
+            type: INTEGER
+            value: '1'
+          - name: columns.2.item
+            type: STRING
+            value: container_stats.geoservice-db.memory.pusage
+          - name: columns.2.name
+            type: STRING
+            value: ПАМЯТЬ
+          - name: columns.2.text
+            type: STRING
+            value: ''
+          - name: columns.3.data
+            type: INTEGER
+            value: '1'
+          - name: columns.3.item
+            type: STRING
+            value: container_stats.geoservice-db.memory.usage
+          - name: columns.3.name
+            type: STRING
+            value: ИСПОЛЬЗУЕМАЯ
+          - name: columns.3.text
+            type: STRING
+            value: ''
+          - name: columns.4.data
+            type: INTEGER
+            value: '1'
+          - name: columns.4.item
+            type: STRING
+            value: container_stats.geoservice-db.memory.limit
+          - name: columns.4.name
+            type: STRING
+            value: ЛИМИТ
+          - name: columns.4.text
+            type: STRING
+            value: ''
+          - name: columnsthresholds.1.color.0
+            type: STRING
+            value: 388E3C
+          - name: columnsthresholds.1.color.1
+            type: STRING
+            value: AFB42B
+          - name: columnsthresholds.1.color.2
+            type: STRING
+            value: FBC02D
+          - name: columnsthresholds.1.color.3
+            type: STRING
+            value: F57C00
+          - name: columnsthresholds.1.color.4
+            type: STRING
+            value: E64A19
+          - name: columnsthresholds.1.threshold.0
+            type: STRING
+            value: '0'
+          - name: columnsthresholds.1.threshold.1
+            type: STRING
+            value: '20'
+          - name: columnsthresholds.1.threshold.2
+            type: STRING
+            value: '40'
+          - name: columnsthresholds.1.threshold.3
+            type: STRING
+            value: '60'
+          - name: columnsthresholds.1.threshold.4
+            type: STRING
+            value: '80'
+          - name: reference
+            type: STRING
+            value: KSTHB
+          hide_header: 'YES'
+          name: GEOSERVICEDB
+          type: tophosts
+          width: '23'
+          x: '23'
+        - fields:
+          - name: columns.0.data
+            type: INTEGER
+            value: '3'
+          - name: columns.0.item
+            type: STRING
+            value: ''
+          - name: columns.0.name
+            type: STRING
+            value: НАЗВАНИЕ
+          - name: columns.0.text
+            type: STRING
+            value: '{$OPENAPI}'
+          - name: columns.1.data
+            type: INTEGER
+            value: '1'
+          - name: columns.1.display
+            type: INTEGER
+            value: '3'
+          - name: columns.1.item
+            type: STRING
+            value: container_stats.openapi.cpu_usage
+          - name: columns.1.max
+            type: STRING
+            value: '100'
+          - name: columns.1.min
+            type: STRING
+            value: '0'
+          - name: columns.1.name
+            type: STRING
+            value: ПРОЦЕССОР
+          - name: columns.1.text
+            type: STRING
+            value: ''
+          - name: columns.2.data
+            type: INTEGER
+            value: '1'
+          - name: columns.2.item
+            type: STRING
+            value: container_stats.openapi.memory.pusage
+          - name: columns.2.name
+            type: STRING
+            value: ПАМЯТЬ
+          - name: columns.2.text
+            type: STRING
+            value: ''
+          - name: columns.3.data
+            type: INTEGER
+            value: '1'
+          - name: columns.3.item
+            type: STRING
+            value: container_stats.openapi.memory.usage
+          - name: columns.3.name
+            type: STRING
+            value: ИСПОЛЬЗУЕМАЯ
+          - name: columns.3.text
+            type: STRING
+            value: ''
+          - name: columns.4.data
+            type: INTEGER
+            value: '1'
+          - name: columns.4.item
+            type: STRING
+            value: container_stats.openapi.memory.limit
+          - name: columns.4.name
+            type: STRING
+            value: ЛИМИТ
+          - name: columns.4.text
+            type: STRING
+            value: ''
+          - name: columnsthresholds.1.color.0
+            type: STRING
+            value: 388E3C
+          - name: columnsthresholds.1.color.1
+            type: STRING
+            value: AFB42B
+          - name: columnsthresholds.1.color.2
+            type: STRING
+            value: FBC02D
+          - name: columnsthresholds.1.color.3
+            type: STRING
+            value: F57C00
+          - name: columnsthresholds.1.color.4
+            type: STRING
+            value: E64A19
+          - name: columnsthresholds.1.threshold.0
+            type: STRING
+            value: '0'
+          - name: columnsthresholds.1.threshold.1
+            type: STRING
+            value: '20'
+          - name: columnsthresholds.1.threshold.2
+            type: STRING
+            value: '40'
+          - name: columnsthresholds.1.threshold.3
+            type: STRING
+            value: '60'
+          - name: columnsthresholds.1.threshold.4
+            type: STRING
+            value: '80'
+          - name: reference
+            type: STRING
+            value: WRBRL
+          hide_header: 'YES'
+          name: OPENAPI
+          type: tophosts
+          width: '23'
+          x: '23'
+          y: '2'
+        - fields:
+          - name: columns.0.data
+            type: INTEGER
+            value: '3'
+          - name: columns.0.item
+            type: STRING
+            value: ''
+          - name: columns.0.name
+            type: STRING
+            value: НАЗВАНИЕ
+          - name: columns.0.text
+            type: STRING
+            value: '{$ZABBIXAGENT}'
+          - name: columns.1.data
+            type: INTEGER
+            value: '1'
+          - name: columns.1.display
+            type: INTEGER
+            value: '3'
+          - name: columns.1.item
+            type: STRING
+            value: container_stats.zabbix-agent.cpu_usage
+          - name: columns.1.max
+            type: STRING
+            value: '100'
+          - name: columns.1.min
+            type: STRING
+            value: '0'
+          - name: columns.1.name
+            type: STRING
+            value: ПРОЦЕССОР
+          - name: columns.1.text
+            type: STRING
+            value: ''
+          - name: columns.2.data
+            type: INTEGER
+            value: '1'
+          - name: columns.2.item
+            type: STRING
+            value: container_stats.zabbix-agent.memory.pusage
+          - name: columns.2.name
+            type: STRING
+            value: ПАМЯТЬ
+          - name: columns.2.text
+            type: STRING
+            value: ''
+          - name: columns.3.data
+            type: INTEGER
+            value: '1'
+          - name: columns.3.item
+            type: STRING
+            value: container_stats.zabbix-agent.memory.usage
+          - name: columns.3.name
+            type: STRING
+            value: ИСПОЛЬЗУЕМАЯ
+          - name: columns.3.text
+            type: STRING
+            value: ''
+          - name: columns.4.data
+            type: INTEGER
+            value: '1'
+          - name: columns.4.item
+            type: STRING
+            value: container_stats.zabbix-agent.memory.limit
+          - name: columns.4.name
+            type: STRING
+            value: ЛИМИТ
+          - name: columns.4.text
+            type: STRING
+            value: ''
+          - name: columnsthresholds.1.color.0
+            type: STRING
+            value: 388E3C
+          - name: columnsthresholds.1.color.1
+            type: STRING
+            value: AFB42B
+          - name: columnsthresholds.1.color.2
+            type: STRING
+            value: FBC02D
+          - name: columnsthresholds.1.color.3
+            type: STRING
+            value: F57C00
+          - name: columnsthresholds.1.color.4
+            type: STRING
+            value: E64A19
+          - name: columnsthresholds.1.threshold.0
+            type: STRING
+            value: '0'
+          - name: columnsthresholds.1.threshold.1
+            type: STRING
+            value: '20'
+          - name: columnsthresholds.1.threshold.2
+            type: STRING
+            value: '40'
+          - name: columnsthresholds.1.threshold.3
+            type: STRING
+            value: '60'
+          - name: columnsthresholds.1.threshold.4
+            type: STRING
+            value: '80'
+          - name: reference
+            type: STRING
+            value: IYBFG
+          hide_header: 'YES'
+          name: OPENAPI
+          type: tophosts
+          width: '23'
+          x: '23'
+          y: '4'
+        - fields:
+          - name: decimal_places
+            type: INTEGER
+            value: '0'
+          - name: draw_type
+            type: INTEGER
+            value: '1'
+          - name: ds.0.color
+            type: STRING
+            value: 00FF00
+          - name: ds.0.items.0
+            type: STRING
+            value: vfs.fs-free
+          - name: ds.1.color
+            type: STRING
+            value: FF0000
+          - name: ds.1.items.0
+            type: STRING
+            value: vfs.fs-used
+          - name: legend
+            type: INTEGER
+            value: '0'
+          - name: total_show
+            type: INTEGER
+            value: '1'
+          - name: units
+            type: STRING
+            value: G
+          - name: units_show
+            type: INTEGER
+            value: '1'
+          - name: value_bold
+            type: INTEGER
+            value: '1'
+          height: '4'
+          name: Диск
+          type: piechart
+          width: '13'
+          x: '46'
+        - fields:
+          - name: decimal_places
+            type: INTEGER
+            value: '0'
+          - name: draw_type
+            type: INTEGER
+            value: '1'
+          - name: ds.0.color
+            type: STRING
+            value: FF0000
+          - name: ds.0.items.0
+            type: STRING
+            value: memory.size.used
+          - name: ds.1.color
+            type: STRING
+            value: 80FF00
+          - name: ds.1.items.0
+            type: STRING
+            value: memory.size.available
+          - name: legend
+            type: INTEGER
+            value: '0'
+          - name: total_show
+            type: INTEGER
+            value: '1'
+          - name: units
+            type: STRING
+            value: G
+          - name: units_show
+            type: INTEGER
+            value: '1'
+          - name: value_bold
+            type: INTEGER
+            value: '1'
+          height: '4'
+          name: Оперативная память
+          type: piechart
+          width: '13'
+          x: '46'
+          y: '4'
+        - fields:
+          - name: itemid.0
+            type: ITEM
+            value:
+              host: GEO Server
+              key: vfs.fs-pused
+          - name: max
+            type: STRING
+            value: '100'
+          - name: min
+            type: STRING
+            value: '0'
+          - name: show.0
+            type: INTEGER
+            value: '2'
+          - name: show.1
+            type: INTEGER
+            value: '3'
+          - name: show.2
+            type: INTEGER
+            value: '4'
+          - name: show.3
+            type: INTEGER
+            value: '5'
+          - name: thresholds.0.color
+            type: STRING
+            value: 00FF00
+          - name: thresholds.0.threshold
+            type: STRING
+            value: '0'
+          - name: thresholds.1.color
+            type: STRING
+            value: BFFF00
+          - name: thresholds.1.threshold
+            type: STRING
+            value: '20'
+          - name: thresholds.2.color
+            type: STRING
+            value: FFBF00
+          - name: thresholds.2.threshold
+            type: STRING
+            value: '40'
+          - name: thresholds.3.color
+            type: STRING
+            value: FF8000
+          - name: thresholds.3.threshold
+            type: STRING
+            value: '60'
+          - name: thresholds.4.color
+            type: STRING
+            value: E65660
+          - name: thresholds.4.threshold
+            type: STRING
+            value: '80'
+          - name: th_arc_size
+            type: INTEGER
+            value: '10'
+          - name: th_show_arc
+            type: INTEGER
+            value: '1'
+          height: '4'
+          name: Файловая система
+          type: gauge
+          width: '13'
+          x: '59'
+        - fields:
+          - name: itemid.0
+            type: ITEM
+            value:
+              host: GEO Server
+              key: system.cpu.util
+          - name: max
+            type: STRING
+            value: '100'
+          - name: min
+            type: STRING
+            value: '0'
+          - name: show.0
+            type: INTEGER
+            value: '2'
+          - name: show.1
+            type: INTEGER
+            value: '4'
+          - name: show.2
+            type: INTEGER
+            value: '5'
+          - name: thresholds.0.color
+            type: STRING
+            value: 00FF00
+          - name: thresholds.0.threshold
+            type: STRING
+            value: '0'
+          - name: thresholds.1.color
+            type: STRING
+            value: BFFF00
+          - name: thresholds.1.threshold
+            type: STRING
+            value: '20'
+          - name: thresholds.2.color
+            type: STRING
+            value: FFBF00
+          - name: thresholds.2.threshold
+            type: STRING
+            value: '40'
+          - name: thresholds.3.color
+            type: STRING
+            value: FF8000
+          - name: thresholds.3.threshold
+            type: STRING
+            value: '60'
+          - name: thresholds.4.color
+            type: STRING
+            value: E65660
+          - name: thresholds.4.threshold
+            type: STRING
+            value: '80'
+          - name: th_arc_size
+            type: INTEGER
+            value: '10'
+          - name: th_show_arc
+            type: INTEGER
+            value: '1'
+          height: '4'
+          name: Процессор
+          type: gauge
+          width: '13'
+          x: '59'
+          y: '4'
+      uuid: 61bb438d194a4de7b0a0a8fedb497d03
+    description: Шаблон для мониторинга сервиса приемника гео. координат
+    groups:
+    - name: Templates/Geo Monitoring
+    items:
+    - description: Информация по использованию процессора контейнером geoservice-db
+      key: container_stats.geoservice-db.cpu_usage
+      master_item:
+        key: docker.container_stats[{$GEOSERVICEDB}]
+      name: container_stats.geoservice-db.cpu_usage
+      preprocessing:
+      - parameters:
+        - $.cpu_stats.cpu_usage.percent_usage
+        type: JSONPATH
+      - parameters:
+        - return Number(value).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: geoservice-db
+      type: DEPENDENT
+      units: '%'
+      uuid: d95a387482c24e43a070364ad1508024
+      value_type: FLOAT
+    - description: Информация по лимиту оперативной памяти для контейнера geoservice-db
+      key: container_stats.geoservice-db.memory.limit
+      master_item:
+        key: docker.container_stats[{$GEOSERVICEDB}]
+      name: container_stats.geoservice-db.memory.limit
+      preprocessing:
+      - parameters:
+        - $.memory_stats.limit
+        type: JSONPATH
+      - parameters:
+        - return (Number(value) / Math.pow(1024, 2)).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: geoservice-db
+      type: DEPENDENT
+      units: MB
+      uuid: 214752e951bf4b8d9e35659adf39bf29
+      value_type: FLOAT
+    - description: Информация по использованию оперативной памяти контейнером geoservice-db
+      key: container_stats.geoservice-db.memory.pusage
+      name: container_stats.geoservice-db.memory.pusage
+      params: last(//container_stats.geoservice-db.memory.usage)/last(//container_stats.geoservice-db.memory.limit)*100
+      preprocessing:
+      - parameters:
+        - return Number(value).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: geoservice-db
+      type: CALCULATED
+      units: '%'
+      uuid: 6a92b0414a8b427184b369ebfd3667cf
+      value_type: FLOAT
+    - description: Информация по использованию оперативной памяти контейнером geoservice-db
+      key: container_stats.geoservice-db.memory.usage
+      master_item:
+        key: docker.container_stats[{$GEOSERVICEDB}]
+      name: container_stats.geoservice-db.memory.usage
+      preprocessing:
+      - parameters:
+        - $.memory_stats.usage
+        type: JSONPATH
+      - parameters:
+        - return (Number(value) / Math.pow(1024, 2)).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: geoservice-db
+      type: DEPENDENT
+      units: MB
+      uuid: e6fbec19d9ab47b9a49c5a9a2c2d949a
+      value_type: FLOAT
+    - description: Информация по использованию процессора контейнером geoservice
+      key: container_stats.geoservice.cpu_usage
+      master_item:
+        key: docker.container_stats[{$GEOSERVICE}]
+      name: container_stats.geoservice.cpu_usage
+      preprocessing:
+      - parameters:
+        - $.cpu_stats.cpu_usage.percent_usage
+        type: JSONPATH
+      - parameters:
+        - return Number(value).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: geoservice
+      type: DEPENDENT
+      units: '%'
+      uuid: 6505188834e94e2b9e51d5978e3171a2
+      value_type: FLOAT
+    - description: Информация по лимиту оперативной памяти для контейнера geoservice
+      key: container_stats.geoservice.memory.limit
+      master_item:
+        key: docker.container_stats[{$GEOSERVICE}]
+      name: container_stats.geoservice.memory.limit
+      preprocessing:
+      - parameters:
+        - $.memory_stats.limit
+        type: JSONPATH
+      - parameters:
+        - return (Number(value) / Math.pow(1024, 2)).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: geoservice
+      type: DEPENDENT
+      units: MB
+      uuid: f8c9db8ffe184c82bdba8fa81a7d5858
+      value_type: FLOAT
+    - description: Информация по использованию оперативной памяти контейнером geoservice
+      key: container_stats.geoservice.memory.pusage
+      name: container_stats.geoservice.memory.pusage
+      params: last(//container_stats.geoservice.memory.usage)/last(//container_stats.geoservice.memory.limit)*100
+      preprocessing:
+      - parameters:
+        - return Number(value).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: geoservice
+      type: CALCULATED
+      units: '%'
+      uuid: 685944bc52684b1093757672c8644d94
+      value_type: FLOAT
+    - description: Информация по использованию оперативной памяти контейнером geoservice
+      key: container_stats.geoservice.memory.usage
+      master_item:
+        key: docker.container_stats[{$GEOSERVICE}]
+      name: container_stats.geoservice.memory.usage
+      preprocessing:
+      - parameters:
+        - $.memory_stats.usage
+        type: JSONPATH
+      - parameters:
+        - return (Number(value) / Math.pow(1024, 2)).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: geoservice
+      type: DEPENDENT
+      units: MB
+      uuid: f9a0b93b511f471a92b741d6eaae3505
+      value_type: FLOAT
+    - description: Информация по использованию процессора контейнером mqttdb
+      key: container_stats.mqttdb.cpu_usage
+      master_item:
+        key: docker.container_stats[{$MQTTDB}]
+      name: container_stats.mqttdb.cpu_usage
+      preprocessing:
+      - parameters:
+        - $.cpu_stats.cpu_usage.percent_usage
+        type: JSONPATH
+      - parameters:
+        - return Number(value).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: mqttdb
+      type: DEPENDENT
+      units: '%'
+      uuid: a30dbc5023f84a1a9293cbdb9a4917e7
+      value_type: FLOAT
+    - description: Информация по лимиту оперативной памяти для контейнера mqttdb
+      key: container_stats.mqttdb.memory.limit
+      master_item:
+        key: docker.container_stats[{$MQTTDB}]
+      name: container_stats.mqttdb.memory.limit
+      preprocessing:
+      - parameters:
+        - $.memory_stats.limit
+        type: JSONPATH
+      - parameters:
+        - return (Number(value) / Math.pow(1024, 2)).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: mqttdb
+      type: DEPENDENT
+      units: MB
+      uuid: b07ad997f6a2445389fe7a9fa27d3860
+      value_type: FLOAT
+    - description: Информация по использованию оперативной памяти контейнером mqttdb
+      key: container_stats.mqttdb.memory.pusage
+      name: container_stats.mqttdb.memory.pusage
+      params: last(//container_stats.mqttdb.memory.usage)/last(//container_stats.mqttdb.memory.limit)*100
+      preprocessing:
+      - parameters:
+        - return Number(value).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: mqttdb
+      type: CALCULATED
+      units: '%'
+      uuid: 3afcf1cc647344bfbc625d2eefb0e1be
+      value_type: FLOAT
+    - description: Информация по использованию оперативной памяти контейнером mqttdb
+      key: container_stats.mqttdb.memory.usage
+      master_item:
+        key: docker.container_stats[{$MQTTDB}]
+      name: container_stats.mqttdb.memory.usage
+      preprocessing:
+      - parameters:
+        - $.memory_stats.usage
+        type: JSONPATH
+      - parameters:
+        - return (Number(value) / Math.pow(1024, 2)).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: mqttdb
+      type: DEPENDENT
+      units: MB
+      uuid: 0ccd98df77e4469ba325ea8c05e62dd7
+      value_type: FLOAT
+    - description: Информация по использованию процессора контейнером openapi
+      key: container_stats.openapi.cpu_usage
+      master_item:
+        key: docker.container_stats[{$OPENAPI}]
+      name: container_stats.openapi.cpu_usage
+      preprocessing:
+      - parameters:
+        - $.cpu_stats.cpu_usage.percent_usage
+        type: JSONPATH
+      - parameters:
+        - return Number(value).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: openapi
+      type: DEPENDENT
+      units: '%'
+      uuid: 6a51f8f922694df5b385d6df0feefa69
+      value_type: FLOAT
+    - description: Информация по лимиту оперативной памяти для контейнера openapi
+      key: container_stats.openapi.memory.limit
+      master_item:
+        key: docker.container_stats[{$OPENAPI}]
+      name: container_stats.openapi.memory.limit
+      preprocessing:
+      - parameters:
+        - $.memory_stats.limit
+        type: JSONPATH
+      - parameters:
+        - return (Number(value) / Math.pow(1024, 2)).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: openapi
+      type: DEPENDENT
+      units: MB
+      uuid: 3291d133acb445babe98751eaf1442e3
+      value_type: FLOAT
+    - description: Информация по использованию оперативной памяти контейнером openapi
+      key: container_stats.openapi.memory.pusage
+      name: container_stats.openapi.memory.pusage
+      params: last(//container_stats.openapi.memory.usage)/last(//container_stats.openapi.memory.limit)*100
+      preprocessing:
+      - parameters:
+        - return Number(value).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: openapi
+      type: CALCULATED
+      units: '%'
+      uuid: 27c453da42314a15899b4ab872b5f098
+      value_type: FLOAT
+    - description: Информация по использованию оперативной памяти контейнером openapi
+      key: container_stats.openapi.memory.usage
+      master_item:
+        key: docker.container_stats[{$OPENAPI}]
+      name: container_stats.openapi.memory.usage
+      preprocessing:
+      - parameters:
+        - $.memory_stats.usage
+        type: JSONPATH
+      - parameters:
+        - return (Number(value) / Math.pow(1024, 2)).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: openapi
+      type: DEPENDENT
+      units: MB
+      uuid: fe0ef6822a874ed79a0343528db52691
+      value_type: FLOAT
+    - description: Информация по использованию процессора контейнером rabbitmq-db
+      key: container_stats.rabbitmq-db.cpu_usage
+      master_item:
+        key: docker.container_stats[{$RABBITMQ}]
+      name: container_stats.rabbitmq-db.cpu_usage
+      preprocessing:
+      - parameters:
+        - $.cpu_stats.cpu_usage.percent_usage
+        type: JSONPATH
+      - parameters:
+        - return Number(value).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: rabbitmq-db
+      type: DEPENDENT
+      units: '%'
+      uuid: c000a7fc402a454eb5032a1e0664287d
+      value_type: FLOAT
+    - description: Информация по лимиту оперативной памяти для контейнера rabbitmq-db
+      key: container_stats.rabbitmq-db.memory.limit
+      master_item:
+        key: docker.container_stats[{$RABBITMQ}]
+      name: container_stats.rabbitmq-db.memory.limit
+      preprocessing:
+      - parameters:
+        - $.memory_stats.limit
+        type: JSONPATH
+      - parameters:
+        - return (Number(value) / Math.pow(1024, 2)).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: rabbitmq-db
+      type: DEPENDENT
+      units: MB
+      uuid: 52bf3930a6cd48d7af5f5665e92bb3b0
+      value_type: FLOAT
+    - description: Информация по использованию оперативной памяти контейнером rabbitmq-db
+      key: container_stats.rabbitmq-db.memory.pusage
+      name: container_stats.rabbitmq-db.memory.pusage
+      params: last(//container_stats.rabbitmq-db.memory.usage)/last(//container_stats.rabbitmq-db.memory.limit)*100
+      preprocessing:
+      - parameters:
+        - return Number(value).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: rabbitmq-db
+      type: CALCULATED
+      units: '%'
+      uuid: 2b803f281f674ebebd2ddd8e419ec106
+      value_type: FLOAT
+    - description: Информация по использованию оперативной памяти контейнером rabbitmq-db
+      key: container_stats.rabbitmq-db.memory.usage
+      master_item:
+        key: docker.container_stats[{$RABBITMQ}]
+      name: container_stats.rabbitmq-db.memory.usage
+      preprocessing:
+      - parameters:
+        - $.memory_stats.usage
+        type: JSONPATH
+      - parameters:
+        - return (Number(value) / Math.pow(1024, 2)).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: rabbitmq-db
+      type: DEPENDENT
+      units: MB
+      uuid: 70c1a83a6a4d4eaa833031b07b4f3670
+      value_type: FLOAT
+    - description: Информация по использованию процессора контейнером zabbix-agent
+      key: container_stats.zabbix-agent.cpu_usage
+      master_item:
+        key: docker.container_stats[{$ZABBIXAGENT}]
+      name: container_stats.zabbix-agent.cpu_usage
+      preprocessing:
+      - parameters:
+        - $.cpu_stats.cpu_usage.percent_usage
+        type: JSONPATH
+      - parameters:
+        - return Number(value).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: zabbix-agent
+      type: DEPENDENT
+      units: '%'
+      uuid: 0f61ae8984e94097b70b75e79ab75bdd
+      value_type: FLOAT
+    - description: Информация по лимиту оперативной памяти для контейнера zabbix-agent
+      key: container_stats.zabbix-agent.memory.limit
+      master_item:
+        key: docker.container_stats[{$ZABBIXAGENT}]
+      name: container_stats.zabbix-agent.memory.limit
+      preprocessing:
+      - parameters:
+        - $.memory_stats.limit
+        type: JSONPATH
+      - parameters:
+        - return (Number(value) / Math.pow(1024, 2)).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: zabbix-agent
+      type: DEPENDENT
+      units: MB
+      uuid: a8d320c4fc8f46798edce23329bc335f
+      value_type: FLOAT
+    - description: Информация по использованию оперативной памяти контейнером zabbix-agent
+      key: container_stats.zabbix-agent.memory.pusage
+      name: container_stats.zabbix-agent.memory.pusage
+      params: last(//container_stats.zabbix-agent.memory.usage)/last(//container_stats.zabbix-agent.memory.limit)*100
+      preprocessing:
+      - parameters:
+        - return Number(value).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: zabbix-agent
+      type: CALCULATED
+      units: '%'
+      uuid: 25912d2c2c0340f49a2662a9a4197ccc
+      value_type: FLOAT
+    - description: Информация по использованию оперативной памяти контейнером zabbix-agent
+      key: container_stats.zabbix-agent.memory.usage
+      master_item:
+        key: docker.container_stats[{$ZABBIXAGENT}]
+      name: container_stats.zabbix-agent.memory.usage
+      preprocessing:
+      - parameters:
+        - $.memory_stats.usage
+        type: JSONPATH
+      - parameters:
+        - return (Number(value) / Math.pow(1024, 2)).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: zabbix-agent
+      type: DEPENDENT
+      units: MB
+      uuid: 1b594153c86548c3b4b4fae78b7b9c85
+      value_type: FLOAT
+    - description: Информация по работе контейнера geoservice-db
+      key: docker.container_stats[{$GEOSERVICEDB}]
+      name: container_stats.geoservice-db
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: geoservice-db
+      uuid: b766aac94501471bb44cdf9c24c5f594
+      value_type: TEXT
+    - description: Информация по работе контейнера geoservice
+      key: docker.container_stats[{$GEOSERVICE}]
+      name: container_stats.geoservice
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: geoservice
+      uuid: c6984a81e79e49e5b2bcaafec1b663cb
+      value_type: TEXT
+    - description: Информация по работе контейнера mqttdb
+      key: docker.container_stats[{$MQTTDB}]
+      name: container_stats.mqttdb
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: mqttdb
+      uuid: 19ebbe9a32d04a2dba15c9b2c024016d
+      value_type: TEXT
+    - description: Информация по работе контейнера openapi
+      key: docker.container_stats[{$OPENAPI}]
+      name: container_stats.openapi
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: openapi
+      uuid: 490363f3355b4f2eac351f8cf498a22e
+      value_type: TEXT
+    - description: Информация по работе контейнера rabbitmq-db
+      key: docker.container_stats[{$RABBITMQ}]
+      name: container_stats.rabbitmq-db
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: rabbitmq-db
+      uuid: df843ca3666f4b6698f24da46043b207
+      value_type: TEXT
+    - description: Информация по работе контейнера zabbix-agent
+      key: docker.container_stats[{$ZABBIXAGENT}]
+      name: container_stats.zabbix-agent
+      tags:
+      - tag: component
+        value: docker
+      - tag: name
+        value: zabbix-agent
+      uuid: fb034cf4fd9e4cc79abe0716ee99e1a9
+      value_type: TEXT
+    - description: Информация по используемому системой объему оперативной памяти
+      key: memory.size.used
+      name: memory.size.used
+      params: last(//vm.memory.size[total])-last(//vm.memory.size[available])
+      preprocessing:
+      - parameters:
+        - return Math.round(value)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: memory
+      - tag: memory
+        value: size.used
+      type: CALCULATED
+      units: G
+      uuid: bcd2fc8eb4ad47bd8a383487337cb379
+    - description: Информация по использованию процессора
+      key: system.cpu.util
+      name: system.cpu.util
+      preprocessing:
+      - parameters:
+        - return Number(value).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: cpu
+      - tag: system
+        value: os
+      units: '%'
+      uuid: 713b812392454952af82b6cbfb900a0e
+      value_type: FLOAT
+    - description: Информация по наличию свободного места в файловой системе
+      key: vfs.fs-free
+      master_item:
+        key: vfs.fs.get
+      name: vfs.fs-free
+      preprocessing:
+      - parameters:
+        - $.free
+        type: JSONPATH
+      - parameters:
+        - return Math.round(value / 1024**3)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: fs
+      - tag: filesysytem
+        value: free
+      type: DEPENDENT
+      units: G
+      uuid: a8b4271d1576403cb4ae4bcb85cebc30
+      value_type: FLOAT
+    - description: Информация по использованию места в файловой системе
+      key: vfs.fs-pused
+      master_item:
+        key: vfs.fs.get
+      name: vfs.fs-pused
+      preprocessing:
+      - parameters:
+        - $.pused
+        type: JSONPATH
+      - parameters:
+        - return Number(value).toFixed(2)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: fs
+      - tag: filesysytem
+        value: pused
+      type: DEPENDENT
+      units: '%'
+      uuid: 2602618c555947618903cc9e2d097c15
+      value_type: FLOAT
+    - description: Информация по общему объему файловой системы
+      key: vfs.fs-total
+      master_item:
+        key: vfs.fs.get
+      name: vfs.fs-total
+      preprocessing:
+      - parameters:
+        - $.total
+        type: JSONPATH
+      - parameters:
+        - return Math.round(value / 1024**3)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: fs
+      - tag: filesysytem
+        value: total
+      type: DEPENDENT
+      units: G
+      uuid: 2a9df9184504478eb68a0ed544e7b1ea
+      value_type: FLOAT
+    - description: Информация по использованию места в файловой системе
+      key: vfs.fs-used
+      master_item:
+        key: vfs.fs.get
+      name: vfs.fs-used
+      preprocessing:
+      - parameters:
+        - $.used
+        type: JSONPATH
+      - parameters:
+        - return Math.round(value / 1024**3)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: fs
+      - tag: filesysytem
+        value: used
+      type: DEPENDENT
+      units: G
+      uuid: 28d062c89fde48f1a7ec4fe17df20b45
+      value_type: FLOAT
+    - description: Информация по использованию файловой системы
+      key: vfs.fs.get
+      name: vfs.fs-root
+      preprocessing:
+      - parameters:
+        - $[?(@.fsname == '/')].bytes.first()
+        type: JSONPATH
+      tags:
+      - tag: component
+        value: fs
+      - tag: filesysytem
+        value: root
+      uuid: aac056b36d0347dc996f8407c60dc44d
+      value_type: TEXT
+    - description: Информация по доступному объему оперативной памяти
+      key: vm.memory.size[available]
+      name: memory.size.available
+      preprocessing:
+      - parameters:
+        - return Math.round(value / 1024**3)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: memory
+      - tag: memory
+        value: size.available
+      units: G
+      uuid: cf1ecc4267b048ec8c8eda7e763b56e2
+      value_type: FLOAT
+    - description: Информация по общему объему оперативной памяти
+      key: vm.memory.size[total]
+      name: memory.size.total
+      preprocessing:
+      - parameters:
+        - return Math.round(value / 1024**3)
+        type: JAVASCRIPT
+      tags:
+      - tag: component
+        value: memory
+      - tag: memory
+        value: size.total
+      units: G
+      uuid: 622f5fe75b884d6281fd45aada8ead6d
+      value_type: FLOAT
+    macros:
+    - description: Имя контейнера приемника координат
+      macro: '{$GEOSERVICE}'
+      value: geoservice
+    - description: Имя контейнера БД приемника координат
+      macro: '{$GEOSERVICEDB}'
+      value: geoservice-db
+    - description: Имя контейнера mqttdb
+      macro: '{$MQTTDB}'
+      value: mqttdb
+    - description: Имя контейнера openapi
+      macro: '{$OPENAPI}'
+      value: openapi
+    - description: Имя контейнера rabbitmq
+      macro: '{$RABBITMQ}'
+      value: rabbitmq-db
+    - description: Имя контейнера zabbix агента
+      macro: '{$ZABBIXAGENT}'
+      value: zabbix-agent
+    name: GEO Server
+    tags:
+    - tag: name
+      value: geo
+    template: GEO Server
+    uuid: 9ed28713c16541b59e50bf84e80d99d1
+    vendor:
+      name: KAB
+      version: 7.4-1
+  version: '7.4'

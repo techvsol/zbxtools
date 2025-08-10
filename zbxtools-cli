@@ -1,0 +1,573 @@
+#!/bin/bash
+
+cd $(dirname $(readlink -f $0))
+
+######################################################################################################################
+
+ENV=.env
+LIBS_DIR=libs
+COLORS=colors
+RELEASE=release
+ARCHIVE=archive
+REQUIREMENTS=requirements
+README=README.md
+PYTHON_VERSION=python3.13
+#
+APPS_NAME=zbxtools
+APPS_RUN=${APPS_NAME}-cli
+#
+VENV_DIR=venv
+VENV_BIN=${VENV_DIR}/bin
+PIP=${VENV_BIN}/pip3
+PYTHON_BIN=${VENV_BIN}/python
+PYCODESTYLE=${VENV_BIN}/pycodestyle
+PYFLAKES=${VENV_BIN}/pyflakes
+
+######################################################################################################################
+
+if [[ -d ${LIBS_DIR} ]] && [[ -f ${LIBS_DIR}/${COLORS} ]] ; then
+    . ${LIBS_DIR}/${COLORS}
+fi
+
+if [[ -z $PWD_APP ]]; then
+    PWD_APP=$(pwd)
+fi
+
+apps_name=$(echo "$APPS_NAME" | tr '[:upper:]' '[:lower:]')
+
+######################################################################################################################
+
+# Проверка наличия файла настройки проекта => .setting
+if [[ -d ${LIBS_DIR} ]] && [[ -f ${LIBS_DIR}/${ENV} ]]; then
+    . ${LIBS_DIR}/${ENV}
+else
+
+    printf "${BRed}\n"
+    echo "===                     $apps_name application is missing                      ==="
+    echo "=== The $apps_name application does not have an application configuration file ==="
+    printf "${Color_Off}\n"
+    exit 1
+
+fi
+
+######################################################################################################################
+
+help() {
+    _cmd=$0
+    cmd="${_cmd/.\//}"
+    printf "${Purple}\n"
+    echo "######################################## HELP ########################################"
+    printf "${IBlue}\n"
+    echo " $cmd --install                   | Установка"
+    printf ${Green}
+    echo " $cmd --start                     | Старт"
+    printf ${IYellow}
+    echo " $cmd --remove                    | Удаление"
+    echo " $cmd --check                     | Проверка"
+    # echo " $cmd --build                     | Сборка приложения"
+    # echo " $cmd --deploy                    | Загрузка приложения в Registry"
+    # echo " $cmd          --clean            | Удаление локального образа приложения"
+    printf ${Purple}
+    echo " $cmd --release                   | Создание релиза"
+    printf ${IWhite}
+    echo " $cmd --help-apps                 | Справка по работе с приложением"
+    echo " $cmd --help or -h                | Справка по работе со скриптом"
+    printf "${Purple}\n"
+    echo "######################################################################################"
+    printf "\n$Color_Off"
+    exit 0
+}
+
+######################################################################################################################
+
+check-apps(){
+
+    local name_apps=$(echo "$1" | sed 's/-//g')
+
+    if [ -z $name_apps ]; then
+
+        printf "${BRed}\n"
+        echo "===                     service name is missing                      ==="
+        printf "${Color_Off}\n"
+        help
+        exit 1
+
+    fi
+
+    if ! [ -d $PWD_APP/$name_apps ]; then
+
+        printf "${BRed}\n"
+        echo "===                     $name_apps application is missing                      ==="
+        printf "${Color_Off}\n"
+        help
+        exit 1
+
+    fi
+
+}
+
+check-error() {
+
+    if [[ $? -ne 0 ]]; then
+
+        printf "$Red\n"
+        echo "####################################### ERROR APPS #########################################"
+        printf "$Color_Off\n"
+        exit 1
+
+    fi
+
+}
+
+######################################################################################################################
+# Установка
+
+install-venv() {
+
+    if ! [ -d ${VENV_DIR} ]  ; then  
+
+        printf "$Cyan\n"
+        echo "#################################### INSTALL VENV ######################################"
+        printf "\n"
+        # printf "$Color_Off\n"
+
+        ${PYTHON_VERSION} -m ${VENV_DIR} ${VENV_DIR}
+        ${PIP} install pip wheel -U
+        check-error
+
+        printf "$Cyan\n"
+	    echo "################################## INSTALL VENV OK! ####################################"
+	    printf "$Color_Off\n"
+
+    else
+
+        printf "$Cyan\n"
+        echo "###################################### UPGRADE VENV ########################################"
+        printf "\n"
+        # printf "$Color_Off\n"
+
+        ${PIP} install pip wheel --upgrade
+        check-error
+
+        printf "$Cyan\n"
+	    echo "#################################### UPGRADE VENV OK! ######################################"
+	    printf "$Color_Off\n"
+
+    fi
+
+}
+
+install() {
+
+    shift
+
+    array=$(echo $(echo "$*" | sed 's/-//g') | tr '[:upper:]' '[:lower:]')
+    array=$(echo ${array} | tr ' ' '\n' | sort)
+
+    if [[ "${array[@]}" =~ 'help' ]]; then help ; fi
+
+    install-venv
+
+    printf "$Green\n"
+    echo "###################################### INSTALL APPS ########################################"
+    printf "\n"
+
+    if [[ -z ${array} ]] ; then
+
+        find ${LIBS_DIR}/ -name 'requirements.txt' -type f | \
+            while read requirements
+                do 
+                    printf "$BPurple\n"
+                    printf "INSTALL => ${requirements}"
+                    printf "\n$Green\n"
+                    ${PIP} install -r ${requirements}
+                    check-error
+                done
+
+    else
+
+        printf "$BPurple\n"
+        printf "INSTALL => ${LIBS_DIR}/${REQUIREMENTS}-${array[0]}.txt"
+        printf "\n$Green\n"
+        ${PIP} install -r ${LIBS_DIR}/${REQUIREMENTS}-${array[0]}.txt
+        check-error
+
+    fi
+
+    printf "$Green\n"
+    echo "#################################### INSTALL APPS OK! ######################################"
+    printf "$Color_Off\n"
+
+}
+
+
+######################################################################################################################
+
+# Очистка
+clean() {
+
+    if ! [ -d ${PWD_APP}/${ARCHIVE} ] ; then
+
+        mkdir ${PWD_APP}/${ARCHIVE}
+
+    fi
+
+    printf "$Yellow\n"
+	echo "######################################## CLEAN ########################################"
+    printf "$Color_Off\n"
+
+    find . '(' -path ./${ARCHIVE} -o -path ./${VENV_DIR} -o -path ./logs ')' \
+           -prune -o '(' -name '*.tar.gz' -o -name '*.tar.xz' -o -name '*.zip' ')' \
+		-type f -exec mv -v -t "$ARCHIVE" {} +
+
+    find . '(' -path ./${ARCHIVE} -o -path ./${VENV_DIR} -o -path ./logs ')' \
+		-prune -o '(' -name '*.egg-info' -o -name '.eggs' -o -name '*~' -o -name '__pycache__' ')' \
+		-exec rm -fr {} +
+
+	find . '(' -path ./${ARCHIVE} -o -path ./${VENV_DIR} -o -path ./logs ')' \
+		-prune -o '(' -name '*.pyc' -o -name '*.pyo' -o -name '*.spec' ')' -type f \
+        -exec rm {} +
+
+	printf "$Yellow\n"
+	echo "###################################### CLEAN OK! ######################################"
+	printf "$Color_Off\n"
+
+}
+
+######################################################################################################################
+
+# Создание релиза
+release() {
+
+    shift
+
+    local array=$(echo $(echo "$*" | sed 's/-//g') | tr '[:upper:]' '[:lower:]')
+    local array=$(echo ${array} | tr ' ' '\n' | sort)
+    local file_name=$(echo $apps_name-src-$(date '+%Y-%m-%d-%H-%M-%S').tar.gz | tr '[:upper:]' '[:lower:]')
+
+    if [[ "${array[@]}" =~ 'help' ]]; then help ; fi
+
+    pushd $PWD_APP
+
+    if ! [[ -d ${RELEASE} ]] ; then
+        mkdir ${RELEASE}
+    fi
+
+    clean
+
+    printf "$IBlue\n"
+	echo "############################## CREATE RELEASE $apps_name ###############################"
+    printf "$IGreen\n"
+
+    tar -cvzf ${RELEASE}/${file_name} ${APPS_NAME} ю.${README} ${LIBS_DIR} ${APPS_RUN}
+
+    if [[ $? -ne 0 ]]; then
+
+    printf "$IRed\n"
+    echo "############################ ERROR CREATE RELEASE $apps_name ############################"
+    printf "$Color_Off\n"
+    exit 1
+
+    fi
+
+    popd
+
+    printf "$IBlue\n"
+	echo "############################ CREATE RELEASE $apps_name "OK!" #############################"
+    printf "$Color_Off\n"
+
+}
+
+######################################################################################################################
+
+# Сборка
+# build() {
+
+#     shift
+
+#     local array=$(echo $(echo "$*" | sed 's/-//g') | tr '[:upper:]' '[:lower:]')
+#     local array=$(echo ${array} | tr ' ' '\n' | sort)
+#     local name_image=$(echo $apps_name:${APPS_REGISTRY_TAG} | tr '[:upper:]' '[:lower:]')
+
+#     if [[ "${array[@]}" =~ 'help' ]]; then help ; fi
+
+#     release
+
+#     pushd $PWD_APP
+
+#     printf "$ICyan\n"
+# 	echo "################################### BUILD ${apps_name} ###################################"
+#     printf "$IPurple\n"
+
+# 	docker build \
+#         --file ${PWD_APP}/${LIBS_DIR}/${DOCKERFILE} --tag ${name_image} ./
+#     check-error
+
+#     popd
+
+# 	printf "$ICyan\n"
+# 	echo "##################### BUILD ${name_image} #####################"
+# 	echo "################################# BUILD ${apps_name} OK! ##################################"
+# 	printf "$Color_Off\n"
+
+# }
+
+######################################################################################################################
+
+# deploy() {
+
+#     local array=$(echo $(echo "$*" | sed 's/-//g') | tr '[:upper:]' '[:lower:]')
+#     local array=$(echo ${array} | tr ' ' '\n' | sort)
+#     local name_image=$(echo telestats-$apps_name-backend:${REGISTRY_TAG} | tr '[:upper:]' '[:lower:]')
+
+#     if [[ "${array[@]}" =~ 'help' ]]; then help ; fi
+
+#     if [[ "${array[@]}" =~ 'deploy' ]]; then
+
+#     printf "$IYellow\n"
+# 	echo "#################### DEPLOY IMAGE ${name_image} ####################"
+#     printf "\n"
+
+# 	docker login -u ${REGISTRY_USER} -p ${REGISTRY_PASSWORD} ${REGISTRY_HOST} && \
+#     printf "$IGreen\n" && \
+# 	docker tag ${name_image} ${REGISTRY_HOST}/${name_image} && \
+# 	docker push ${REGISTRY_HOST}/${name_image} && docker rmi ${REGISTRY_HOST}/${name_image} && \
+#     docker logout
+
+#     fi
+
+#     if [[ $? -ne 0 ]]; then
+
+#         printf "$IRed\n"
+#         echo "############################### ERROR DEPLOY IMAGE ###############################"
+#         printf "$Color_Off\n"
+#         exit 1
+
+#     fi
+
+#     if [[ "${array[@]}" =~ 'clean' ]]; then
+
+#         printf "$IPurple\n"
+#         echo "#################### CLEAN LOCAL IMAGE ${name_image} ####################"
+#         printf "\n"
+
+#         docker rmi ${name_image}
+
+#         if [[ $? -ne 0 ]]; then
+
+#             printf "$IRed\n"
+#             echo "############################# ERROR CLEAN LOCAL IMAGE ############################"
+#             printf "$Color_Off\n"
+#             exit 1
+
+#         fi
+
+#     fi
+
+# 	printf "$IYellow\n"
+# 	echo "#################### DEPLOY IMAGE ${name_image} OK! ####################"
+# 	printf "$Color_Off\n"
+
+# }
+
+######################################################################################################################
+
+start() {
+
+    # shift
+
+    local array=$(echo "$*" | tr '[:upper:]' '[:lower:]')
+    local array=$(echo ${array} | tr ' ' '\n')
+
+    # if [[ "${array[@]}" =~ 'help' ]]; then help ; fi
+
+    # local apps_name=${array[0]}
+    check-apps $apps_name
+    printf "\n$Cyan"
+    pushd ${apps_name}
+    printf "\n$Green"
+    echo "#################################### run => ${apps_name} #####################################"
+    printf "$Color_Off\n"
+
+    $PWD_APP/$PYTHON_BIN ${apps_name}-cli.py ${array[@]}
+    local exit_code=$?
+    printf "\n$Green"
+    echo "###########################################################################################"
+    printf "$Cyan\n"
+    popd
+    printf "$Color_Off\n"
+    exit $exit_code
+
+}
+
+######################################################################################################################
+
+remove() {
+# Удаление приложения
+
+    pushd ${PWD_APP}
+
+    printf "${BYellow}\n"
+    echo "#################################### UNINSTALL APPS ###################################"
+
+    rm -fr ${VENV_DIR}
+
+    clean
+
+    check-error
+
+    printf "${BYellow}"
+    echo "################################## UNINSTALL APPS OK! #################################"
+    printf "${Color_Off}\n"
+    exit 0
+
+}
+
+######################################################################################################################
+
+check-code-style(){
+
+    printf "${IBlue}\n"
+	echo "#################################### CHECK PYCODESTYLE #####################################"
+	printf "${BRed}\n"
+    ${PYCODESTYLE} ${PWD_APP}/${apps_name}
+    check-error
+}
+
+######################################################################################################################
+
+check-code-flakes(){
+
+    printf "${IBlue}\n"
+	echo "###################################### CHECK PYFLAKES ######################################"
+	printf "${BRed}\n"
+    ${PYFLAKES} ${PWD_APP}/${apps_name}
+    check-error
+}
+
+######################################################################################################################
+
+check() {
+# Проверка приложения
+
+    printf "${Green}\n"
+    pushd ${PWD_APP}
+
+    shift
+
+    if [[ ! -z $* ]] ; then
+
+        array=$(echo $(echo "$*" | sed 's/-//g') | tr '[:upper:]' '[:lower:]')
+        array=$(echo ${array} | tr ' ' '\n' | sort)
+
+        if [[ "${array[@]}" =~ 'help' ]]; then help ; fi
+
+        for command in ${array}
+        do
+            case ${command} in
+                "style")
+                    check-code-style ;;
+                "flakes")
+                    check-code-flakes ;;
+                *)
+                    help ;;
+            esac
+        done
+
+    else
+
+        check-code-style
+        check-code-flakes
+        # check-code-mypy
+
+    fi
+
+	printf "${IBlue}\n"
+	echo "#################################### CHECK SRC CODE OK #####################################"
+	printf "${Color_Off}\n"
+
+    popd
+
+}
+
+######################################################################################################################
+
+_cmd=$(echo "$1" | tr '[:upper:]' '[:lower:]')
+case $_cmd in
+    "hosts" )
+          start $* # Старт
+          ;;
+    "hostgroup" )
+          start $* # Старт
+          ;;
+    "create-user" )
+          start $* # Старт
+          ;;
+    "edit-password" )
+          start $* # Старт
+          ;;
+    "users" )
+          start $* # Старт
+          ;;
+    "roles" )
+          start $* # Старт
+          ;;
+    "interface" )
+          start $* # Старт
+          ;;
+    "usergroup" )
+          start $* # Старт
+          ;;
+    "templates" )
+          start $* # Старт
+          ;;
+    "templategproup" )
+          start $* # Старт
+          ;;
+    "dashboard" )
+          start $* # Старт
+          ;;
+    "conf" )
+          start $* # Старт
+          ;;
+    "--version")
+          start $* # Старт
+          ;;
+    "--install" )
+          install $* # Установка
+          ;;
+    "--remove" )
+          remove # Удаление
+          ;;
+    "--check" )
+          check $* # Проверка
+          ;;
+    "--clean" )
+          clean # Очистка
+          ;;
+    # "--build" )
+    #     #   release # Создание релиза
+    #       build $* # Сборка
+    #       ;;
+    # "--deploy" )
+    #       deploy $* # Загрузка в Registry
+    #       ;;
+    "--release" )
+          release $* # Создание релиза
+          ;;
+    "--help-apps")
+        start
+        ;;
+    "--help" | "-h" )
+        help
+        ;;
+    *)
+        if [ -z "$INDOCKER" ]; then
+            help
+        else
+            "$@"
+        fi
+        ;;
+esac
+
+######################################################################################################################
