@@ -67,9 +67,9 @@ help() {
     printf ${IYellow}
     echo " $cmd --remove                    | Удаление"
     echo " $cmd --check                     | Проверка"
-    # echo " $cmd --build                     | Сборка приложения"
-    # echo " $cmd --deploy                    | Загрузка приложения в Registry"
-    # echo " $cmd          --clean            | Удаление локального образа приложения"
+    printf ${BBlue}
+    echo " $cmd --build                     | Сборка приложения"
+    echo " $cmd --build-installer           | Сборка установщика приложения"
     printf ${Purple}
     echo " $cmd --release                   | Создание релиза"
     printf ${IWhite}
@@ -343,61 +343,35 @@ build() {
 
 ######################################################################################################################
 
-# deploy() {
+build-installer() {
 
-#     local array=$(echo $(echo "$*" | sed 's/-//g') | tr '[:upper:]' '[:lower:]')
-#     local array=$(echo ${array} | tr ' ' '\n' | sort)
-#     local name_image=$(echo telestats-$apps_name-backend:${REGISTRY_TAG} | tr '[:upper:]' '[:lower:]')
+    # clean
 
-#     if [[ "${array[@]}" =~ 'help' ]]; then help ; fi
+    pushd ${PWD_APP}/dist
+    chmod +x "${APPS_NAME}" && \
+    cp -a ${PWD_APP}/${LIBS_DIR}/${APPS_NAME}-install . && \
+    cp -a ${PWD_APP}/${LIBS_DIR}/${APPS_NAME}-uninstall .
 
-#     if [[ "${array[@]}" =~ 'deploy' ]]; then
+    local NAME="${APPS_NAME}-$(date '+%Y-%m-%d-%H-%M-%S')-installer.run"
 
-#     printf "$IYellow\n"
-# 	echo "#################### DEPLOY IMAGE ${name_image} ####################"
-#     printf "\n"
+    popd
 
-# 	docker login -u ${REGISTRY_USER} -p ${REGISTRY_PASSWORD} ${REGISTRY_HOST} && \
-#     printf "$IGreen\n" && \
-# 	docker tag ${name_image} ${REGISTRY_HOST}/${name_image} && \
-# 	docker push ${REGISTRY_HOST}/${name_image} && docker rmi ${REGISTRY_HOST}/${name_image} && \
-#     docker logout
+    printf "$Cyan\n"
 
-#     fi
+    makeself dist ${NAME} "SFX installer for program" ./"${APPS_NAME}-install"
+    check-error
+    mv ${NAME} ${RELEASE}/
 
-#     if [[ $? -ne 0 ]]; then
+    pushd ${PWD_APP}/dist
 
-#         printf "$IRed\n"
-#         echo "############################### ERROR DEPLOY IMAGE ###############################"
-#         printf "$Color_Off\n"
-#         exit 1
+    rm -fr ${APPS_NAME}-install && \
+    rm -fr ${APPS_NAME}-uninstall
 
-#     fi
+    popd
 
-#     if [[ "${array[@]}" =~ 'clean' ]]; then
+    printf "$Color_Off\n"
 
-#         printf "$IPurple\n"
-#         echo "#################### CLEAN LOCAL IMAGE ${name_image} ####################"
-#         printf "\n"
-
-#         docker rmi ${name_image}
-
-#         if [[ $? -ne 0 ]]; then
-
-#             printf "$IRed\n"
-#             echo "############################# ERROR CLEAN LOCAL IMAGE ############################"
-#             printf "$Color_Off\n"
-#             exit 1
-
-#         fi
-
-#     fi
-
-# 	printf "$IYellow\n"
-# 	echo "#################### DEPLOY IMAGE ${name_image} OK! ####################"
-# 	printf "$Color_Off\n"
-
-# }
+}
 
 ######################################################################################################################
 
@@ -578,9 +552,9 @@ case $_cmd in
         #   release # Создание релиза
           build $* # Сборка
           ;;
-    # "--deploy" )
-    #       deploy $* # Загрузка в Registry
-    #       ;;
+    "--build-installer" )
+          build-installer $*
+          ;;
     "--release" )
           release $* # Создание релиза
           ;;
