@@ -14,14 +14,17 @@ README=README.md
 PYTHON_VERSION=python3.13
 #
 APPS_NAME=zbxtools
-APPS_RUN=${APPS_NAME}-cli
+APPS_RUN=${APPS_NAME}-apps
 #
 VENV_DIR=venv
+BUILD_DIR=build
+DIST_DIR=dist
 VENV_BIN=${VENV_DIR}/bin
 PIP=${VENV_BIN}/pip3
 PYTHON_BIN=${VENV_BIN}/python
 PYCODESTYLE=${VENV_BIN}/pycodestyle
 PYFLAKES=${VENV_BIN}/pyflakes
+PYINSTALLER=${VENV_BIN}/pyinstaller
 
 ######################################################################################################################
 
@@ -212,6 +215,19 @@ clean() {
 
     fi
 
+    if [ -d ${PWD_APP}/${BUILD_DIR} ] ; then
+
+        rm -fr ${PWD_APP}/${BUILD_DIR}
+        sleep 1
+
+    fi
+
+    if [ -f ${PWD_APP}/${DIST_DIR}/${APPS_NAME} ] ; then
+
+        rm -fr ${PWD_APP}/${DIST_DIR}/${APPS_NAME}
+        sleep 1
+    fi
+
     printf "$Yellow\n"
 	echo "######################################## CLEAN ########################################"
     printf "$Color_Off\n"
@@ -259,7 +275,7 @@ release() {
 	echo "############################## CREATE RELEASE $apps_name ###############################"
     printf "$IGreen\n"
 
-    tar -cvzf ${RELEASE}/${file_name} ${APPS_NAME} ю.${README} ${LIBS_DIR} ${APPS_RUN}
+    tar -cvzf ${RELEASE}/${file_name} ${APPS_NAME} ${README} ${LIBS_DIR} ${APPS_RUN}
 
     if [[ $? -ne 0 ]]; then
 
@@ -281,36 +297,49 @@ release() {
 ######################################################################################################################
 
 # Сборка
-# build() {
+build() {
 
-#     shift
+    shift
 
-#     local array=$(echo $(echo "$*" | sed 's/-//g') | tr '[:upper:]' '[:lower:]')
-#     local array=$(echo ${array} | tr ' ' '\n' | sort)
-#     local name_image=$(echo $apps_name:${APPS_REGISTRY_TAG} | tr '[:upper:]' '[:lower:]')
+    local array=$(echo $(echo "$*" | sed 's/-//g') | tr '[:upper:]' '[:lower:]')
+    local array=$(echo ${array} | tr ' ' '\n' | sort)
+    local name_image=$(echo $apps_name | tr '[:upper:]' '[:lower:]')
 
-#     if [[ "${array[@]}" =~ 'help' ]]; then help ; fi
+    if [[ "${array[@]}" =~ 'help' ]]; then help ; fi
 
-#     release
+    release
 
-#     pushd $PWD_APP
+    pushd $PWD_APP
 
-#     printf "$ICyan\n"
-# 	echo "################################### BUILD ${apps_name} ###################################"
-#     printf "$IPurple\n"
+    printf "$ICyan\n"
+	echo "################################### BUILD ${apps_name} ###################################"
+    printf "$IPurple\n"
 
-# 	docker build \
-#         --file ${PWD_APP}/${LIBS_DIR}/${DOCKERFILE} --tag ${name_image} ./
-#     check-error
+	${PYINSTALLER} --onefile --windowed --name ${apps_name} ${apps_name}/${apps_name}.py
+    
+    check-error
 
-#     popd
+    if [ -d ${PWD_APP}/${BUILD_DIR} ] ; then
 
-# 	printf "$ICyan\n"
-# 	echo "##################### BUILD ${name_image} #####################"
-# 	echo "################################# BUILD ${apps_name} OK! ##################################"
-# 	printf "$Color_Off\n"
+        rm -fr ${PWD_APP}/${BUILD_DIR}
+        sleep 1
 
-# }
+    fi
+
+    if [ -f ${PWD_APP}/*.spec ] ; then
+
+        rm -fr ${PWD_APP}/*.spec
+        sleep 1
+
+    fi
+
+    popd
+
+	printf "$ICyan\n"
+	echo "################################# BUILD ${apps_name} OK! ##################################"
+	printf "$Color_Off\n"
+
+}
 
 ######################################################################################################################
 
@@ -389,7 +418,7 @@ start() {
     echo "#################################### run => ${apps_name} #####################################"
     printf "$Color_Off\n"
 
-    $PWD_APP/$PYTHON_BIN ${apps_name}-cli.py ${array[@]}
+    $PWD_APP/$PYTHON_BIN ${apps_name}.py ${array[@]}
     local exit_code=$?
     printf "\n$Green"
     echo "###########################################################################################"
@@ -478,15 +507,15 @@ check() {
 
         check-code-style
         check-code-flakes
-        # check-code-mypy
 
     fi
 
 	printf "${IBlue}\n"
 	echo "#################################### CHECK SRC CODE OK #####################################"
-	printf "${Color_Off}\n"
-
+	
+    printf "${Green}\n"
     popd
+    printf "${Color_Off}\n"
 
 }
 
@@ -545,10 +574,10 @@ case $_cmd in
     "--clean" )
           clean # Очистка
           ;;
-    # "--build" )
-    #     #   release # Создание релиза
-    #       build $* # Сборка
-    #       ;;
+    "--build" )
+        #   release # Создание релиза
+          build $* # Сборка
+          ;;
     # "--deploy" )
     #       deploy $* # Загрузка в Registry
     #       ;;
