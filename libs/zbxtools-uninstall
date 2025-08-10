@@ -17,45 +17,37 @@ IPurple='\033[0;95m'      # Purple
 ICyan='\033[0;96m'        # Cyan
 IWhite='\033[0;97m'       # White
 
-printf "$IGreen\n"
-pushd $(dirname $(readlink -f $0))
 printf "$IBlue\n"
 
-pushd $USER_HOME_LOCAL_BIN
+cd $USER_HOME_LOCAL_BIN
 printf "$IRed\n"
 # Удаляем приложение ${USER_HOME_LOCAL_BIN}/${ZBXTOOLS_NAME}
-if [[ -f ${USER_HOME_LOCAL_BIN}/${ZBXTOOLS_NAME} ]] ; then
-    sudo rm -fr  ${USER_HOME_LOCAL_BIN}/${ZBXTOOLS_NAME}
+if [ -f ${USER_HOME_LOCAL_BIN}/${ZBXTOOLS_NAME} ] ; then
+    rm -fr  ${USER_HOME_LOCAL_BIN}/${ZBXTOOLS_NAME}
     echo "remove =>  ${USER_HOME_LOCAL_BIN}/${ZBXTOOLS_NAME}"
 fi
 
 printf "$IBlue\n"
-popd
 
-pushd $USER_HOME_CONFIG_DIR
+cd $USER_HOME_CONFIG_DIR
 printf "$IRed\n"
 # Удаляем директорию ${USER_HOME_CONFIG_DIR}/${ZBXTOOLS_NAME}
-if [[ -d ${USER_HOME_CONFIG_DIR}/${ZBXTOOLS_NAME} ]] ; then
-    sudo rm -fr ${USER_HOME_CONFIG_DIR}/${ZBXTOOLS_NAME}
+if [ -d ${USER_HOME_CONFIG_DIR}/${ZBXTOOLS_NAME} ] ; then
+    rm -fr ${USER_HOME_CONFIG_DIR}/${ZBXTOOLS_NAME}
     echo "remove => ${USER_HOME_CONFIG_DIR}/${ZBXTOOLS_NAME}"
 fi
 
 printf "$IBlue\n"
-popd
 
-pushd $USER_HOME_SHARE_DIR
+cd $USER_HOME_SHARE_DIR
 printf "$IRed\n"
 # Удаляем директорию ${USER_HOME_SHARE_DIR}/${ZBXTOOLS_NAME}
-if [[ -d ${USER_HOME_SHARE_DIR}/${ZBXTOOLS_NAME} ]] ; then
-    sudo rm -fr ${USER_HOME_SHARE_DIR}/${ZBXTOOLS_NAME}
+if [ -d ${USER_HOME_SHARE_DIR}/${ZBXTOOLS_NAME} ] ; then
+    rm -fr ${USER_HOME_SHARE_DIR}/${ZBXTOOLS_NAME}
     echo "remove => ${USER_HOME_SHARE_DIR}/${ZBXTOOLS_NAME}"
 fi
 
 printf "$IBlue\n"
-popd
-
-printf "$IGreen\n"
-popd
 
 printf "$IGreen\n"
 echo "${ZBXTOOLS_NAME} => application has been deleted"
