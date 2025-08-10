@@ -16,22 +16,20 @@ IPurple='\033[0;95m'      # Purple
 ICyan='\033[0;96m'        # Cyan
 IWhite='\033[0;97m'       # White
 
-printf "$IGreen\n"
-pushd $(dirname $(readlink -f $0))
 printf "$IBlue\n"
 
 # Проверяем наличие директории $USER_HOME_LOCAL_BIN
-if ! [[ -d ${USER_HOME_LOCAL_BIN} ]] ; then
-    sudo mkdir -p ${USER_HOME_LOCAL_BIN}
+if ! [ -d ${USER_HOME_LOCAL_BIN} ] ; then
+    mkdir -p ${USER_HOME_LOCAL_BIN}
 fi
 
 # Проверяем наличие $ZBXTOOLS_NAME и устанавливаем
 if [ -d ${USER_HOME_LOCAL_BIN} ] ; then
-    if [[ -f ${ZBXTOOLS_NAME} ]] ; then
-        sudo cp -a ${ZBXTOOLS_NAME} ${USER_HOME_LOCAL_BIN}
-        sudo chmod +x ${USER_HOME_LOCAL_BIN}/${ZBXTOOLS_NAME}
-        sudo cp -a ${ZBXTOOLS_NAME}-uninstall ${USER_HOME_LOCAL_BIN}
-        sudo chmod +x ${USER_HOME_LOCAL_BIN}/${ZBXTOOLS_NAME}-uninstall
+    if [ -f ${ZBXTOOLS_NAME} ] ; then
+        cp -a ${ZBXTOOLS_NAME} ${USER_HOME_LOCAL_BIN}
+        chmod +x ${USER_HOME_LOCAL_BIN}/${ZBXTOOLS_NAME}
+        cp -a ${ZBXTOOLS_NAME}-uninstall ${USER_HOME_LOCAL_BIN}
+        chmod +x ${USER_HOME_LOCAL_BIN}/${ZBXTOOLS_NAME}-uninstall
         echo "install ${ZBXTOOLS_NAME} => ${USER_HOME_LOCAL_BIN}/${ZBXTOOLS_NAME}"
 
         printf "$IPurple\n"
@@ -39,7 +37,5 @@ if [ -d ${USER_HOME_LOCAL_BIN} ] ; then
     fi
 fi
 
-printf "$IGreen\n"
-popd
 printf "$Color_Off\n"
 
