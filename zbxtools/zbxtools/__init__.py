@@ -1,12 +1,12 @@
-""" CLI для настройки Zabbix """
+""" CLI для настройки Zabbix мониторинга Geo сервисов """
 
 __author__ = 'Fedorov Mikhail'
 __maintainer__ = 'Fedorov Mikhail'
 
 __email__ = 'jwvsol@yandex.ru'
 __license__ = 'MIT'
-__version__ = '0.1'
-__doc__ = 'cli zabbix utils'
+__version__ = '0.0.1'
+__doc__ = 'zbxtools'
 
 
 __all__ = (

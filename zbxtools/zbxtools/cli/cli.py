@@ -14,270 +14,270 @@ from zbxtools.conf import config
 @click.group(help=help.help)
 @click.version_option(
     version='', prog_name='',
-    message="\033[96m {} => v.{}\033[00m\n".format(
+    message="\n\t\033[96m {}      => v.{}\033[00m\n".format(
         doc, version))
 def main() -> None:
     return
 
 
-@main.command(help=help.usergroup)
-@click.option('--get',
-              default=True,
-              is_flag=True,
-              help=help.get_usergroup)
-@click.option('--add',
-              default=False,
-              is_flag=True,
-              help=help.add_usergroup)
-@click.option('--edit',
-              default=False,
-              is_flag=True,
-              help=help.update_usergroup)
-@click.option('--delete',
-              default=False,
-              is_flag=True,
-              help=help.del_usergroup)
-@click.option('--gid',
-              type=str,
-              multiple=True,
-              default=None,
-              help=help.ids_usergroup)
-@click.option('--activate',
-              default=None,
-              type=bool,
-              help=help.activate_usergroup)
-@click.option('--groupname',
-              type=str,
-              multiple=True,
-              default=None,
-              help=help.name_usergroup)
-def usergroup(groupname: Union[str, None],
-              get: bool, add: bool, edit: bool,
-              delete: bool, gid: Union[list, None],
-              activate: Union[bool, None]):
-    from zbxtools.handlers import UserGroup
-    from zbxtools.tools import ZabbixApi, Output
-    zbx = ZabbixApi()
-    if add:
-        groupname = ' '.join(list(groupname))
-        create = UserGroup.create(zbx=zbx, groupname=groupname, usrgrpid=gid)
-        result = UserGroup.get(zbx=zbx, usrgrpid=create['usrgrpids'])
-        Output.usrgrps(datas=result, title=help.add_usergroup)
-    elif edit:
-        update = UserGroup.update(zbx=zbx, usrgrpid=gid,
-                                  activate=activate)
-        if update:
-            result = UserGroup.get(zbx=zbx, usrgrpid=update['usrgrpids'])
-            Output.usrgrps(datas=result, title=help.add_usergroup)
-    elif delete:
-        delete = UserGroup.delete(zbx=zbx, groupid=gid)
-        if delete:
-            result = UserGroup.get(zbx=zbx)
-            Output.usrgrps(datas=result, title=help.add_usergroup)
-    elif get:
-        result = UserGroup.get(zbx=zbx, usrgrpid=gid)
-        Output.usrgrps(datas=result, title=help.usergroup)
-    zbx.api.logout()
+# @main.command(help=help.usergroup)
+# @click.option('--get',
+#               default=True,
+#               is_flag=True,
+#               help=help.get_usergroup)
+# @click.option('--add',
+#               default=False,
+#               is_flag=True,
+#               help=help.add_usergroup)
+# @click.option('--edit',
+#               default=False,
+#               is_flag=True,
+#               help=help.update_usergroup)
+# @click.option('--delete',
+#               default=False,
+#               is_flag=True,
+#               help=help.del_usergroup)
+# @click.option('--gid',
+#               type=str,
+#               multiple=True,
+#               default=None,
+#               help=help.ids_usergroup)
+# @click.option('--activate',
+#               default=None,
+#               type=bool,
+#               help=help.activate_usergroup)
+# @click.option('--groupname',
+#               type=str,
+#               multiple=True,
+#               default=None,
+#               help=help.name_usergroup)
+# def usergroup(groupname: Union[str, None],
+#               get: bool, add: bool, edit: bool,
+#               delete: bool, gid: Union[list, None],
+#               activate: Union[bool, None]):
+#     from zbxtools.handlers import UserGroup
+#     from zbxtools.tools import ZabbixApi, Output
+#     zbx = ZabbixApi()
+#     if add:
+#         groupname = ' '.join(list(groupname))
+#         create = UserGroup.create(zbx=zbx, groupname=groupname, usrgrpid=gid)
+#         result = UserGroup.get(zbx=zbx, usrgrpid=create['usrgrpids'])
+#         Output.usrgrps(datas=result, title=help.add_usergroup)
+#     elif edit:
+#         update = UserGroup.update(zbx=zbx, usrgrpid=gid,
+#                                   activate=activate)
+#         if update:
+#             result = UserGroup.get(zbx=zbx, usrgrpid=update['usrgrpids'])
+#             Output.usrgrps(datas=result, title=help.add_usergroup)
+#     elif delete:
+#         delete = UserGroup.delete(zbx=zbx, groupid=gid)
+#         if delete:
+#             result = UserGroup.get(zbx=zbx)
+#             Output.usrgrps(datas=result, title=help.add_usergroup)
+#     elif get:
+#         result = UserGroup.get(zbx=zbx, usrgrpid=gid)
+#         Output.usrgrps(datas=result, title=help.usergroup)
+#     zbx.api.logout()
 
 
-@main.command(help=help.roles)
-@click.option('--rid',
-              type=str,
-              default=None,
-              help=help.id_role)
-def roles(rid: Union[str, None]):
-    from zbxtools.handlers import Roles
-    from zbxtools.tools import ZabbixApi, Output
-    zbx = ZabbixApi()
-    result = Roles.get(zbx=zbx, roleid=rid)
-    Output.roles(datas=result, title=help.roles)
+# @main.command(help=help.roles)
+# @click.option('--rid',
+#               type=str,
+#               default=None,
+#               help=help.id_role)
+# def roles(rid: Union[str, None]):
+#     from zbxtools.handlers import Roles
+#     from zbxtools.tools import ZabbixApi, Output
+#     zbx = ZabbixApi()
+#     result = Roles.get(zbx=zbx, roleid=rid)
+#     Output.roles(datas=result, title=help.roles)
 
 
-@main.command(help=help.add_user)
-@click.option('--username',
-              type=str,
-              prompt="Username",
-              required=True,
-              default=None,
-              help=help.name_user)
-@click.option('--password',
-              prompt="Password",
-              hide_input=True,
-              confirmation_prompt=True,
-              help=help.pwd_user)
-@click.option('--rid',
-              type=str,
-              required=True,
-              help=help.id_role)
-@click.option('--gid',
-              type=str,
-              multiple=True,
-              required=True,
-              help=help.ids_usergroup)
-def create_user(username, password, gid, rid):
-    from zbxtools.handlers import Users
-    from zbxtools.tools import ZabbixApi, Output
-    zbx = ZabbixApi()
+# @main.command(help=help.add_user)
+# @click.option('--username',
+#               type=str,
+#               prompt="Username",
+#               required=True,
+#               default=None,
+#               help=help.name_user)
+# @click.option('--password',
+#               prompt="Password",
+#               hide_input=True,
+#               confirmation_prompt=True,
+#               help=help.pwd_user)
+# @click.option('--rid',
+#               type=str,
+#               required=True,
+#               help=help.id_role)
+# @click.option('--gid',
+#               type=str,
+#               multiple=True,
+#               required=True,
+#               help=help.ids_usergroup)
+# def create_user(username, password, gid, rid):
+#     from zbxtools.handlers import Users
+#     from zbxtools.tools import ZabbixApi, Output
+#     zbx = ZabbixApi()
 
-    create = Users.create(zbx=zbx, username=username,
-                          passwd=password, usrgrps=gid,
-                          roleid=rid)
-    result = Users.get(zbx=zbx, username=None, userid=create['userids'][0])
-    Output.users(datas=result, title=help.users)
-    zbx.api.logout()
-
-
-@main.command(help=help.edit_password)
-@click.option('--uid',
-              type=str,
-              required=True,
-              help=help.id_user)
-@click.option('--username',
-              type=str,
-              prompt="Username",
-              default=None,
-              help=help.name_user)
-@click.option('--password',
-              prompt="Password",
-              hide_input=True,
-              confirmation_prompt=True,
-              help=help.pwd_user)
-def edit_password(uid, username, password):
-    from zbxtools.handlers import Users
-    from zbxtools.tools import ZabbixApi, Output
-    zbx = ZabbixApi()
-    update = Users.update(zbx=zbx, username=username,
-                          passwd=password, userid=uid)
-    if update:
-        result = Users.get(zbx=zbx,
-                           userid=update['userids'][0])
-        Output.users(datas=result, title=help.users)
-    zbx.api.logout()
+#     create = Users.create(zbx=zbx, username=username,
+#                           passwd=password, usrgrps=gid,
+#                           roleid=rid)
+#     result = Users.get(zbx=zbx, username=None, userid=create['userids'][0])
+#     Output.users(datas=result, title=help.users)
+#     zbx.api.logout()
 
 
-@main.command(help=help.users)
-@click.option('--edit',
-              default=False,
-              is_flag=True,
-              help=help.update_user)
-@click.option('--unblock',
-              default=False,
-              is_flag=True,
-              help=help.unblock_user)
-@click.option('--delete',
-              default=False,
-              is_flag=True,
-              help=help.del_user)
-@click.option('--uid',
-              type=str,
-              default=None,
-              help=help.id_user)
-@click.option('--gid',
-              type=str,
-              default=None,
-              help=help.ids_usergroup)
-@click.option('--rid',
-              type=str,
-              default=None,
-              help=help.id_role)
-@click.option('--username',
-              type=str,
-              default=None,
-              help=help.name_user)
-def users(username: Union[str, None],
-          get: bool, edit: bool, unblock: bool, delete: bool,
-          uid: Union[str, None],
-          gid: Union[str, None],
-          rid: Union[str, None]):
-    from zbxtools.handlers import Users
-    from zbxtools.tools import ZabbixApi, Output
-    zbx = ZabbixApi()
-    if edit:
-        update = Users.update(zbx=zbx, username=username,
-                              userid=uid, usrgrps=gid, roleid=rid)
-        if update:
-            result = Users.get(zbx=zbx,
-                               name=None,
-                               userid=update['userids'][0])
-            Output.users(datas=result, title=help.users)
-    elif unblock:
-        result = Users.unblock(zbx=zbx, userid=uid)
-        if result:
-            Output.console.print(
-                "User {} unblock".format(result['userids'][0]),
-                style=Style(color="dark_violet", bold=True))
-            result = Users.get(zbx=zbx, username=username,
-                               userid=result['userids'][0])
-            Output.users(datas=result, title=help.users)
-    elif delete:
-        result = Users.delete(zbx=zbx, userid=uid)
-        if result:
-            Output.console.print(
-                "User {} delete".format(result['userids'][0]),
-                style=Style(color="dark_violet", bold=True))
-    else:
-        result = Users.get(zbx=zbx, username=username, userid=uid)
-        Output.users(datas=result, title=help.users)
-    zbx.api.logout()
+# @main.command(help=help.edit_password)
+# @click.option('--uid',
+#               type=str,
+#               required=True,
+#               help=help.id_user)
+# @click.option('--username',
+#               type=str,
+#               prompt="Username",
+#               default=None,
+#               help=help.name_user)
+# @click.option('--password',
+#               prompt="Password",
+#               hide_input=True,
+#               confirmation_prompt=True,
+#               help=help.pwd_user)
+# def edit_password(uid, username, password):
+#     from zbxtools.handlers import Users
+#     from zbxtools.tools import ZabbixApi, Output
+#     zbx = ZabbixApi()
+#     update = Users.update(zbx=zbx, username=username,
+#                           passwd=password, userid=uid)
+#     if update:
+#         result = Users.get(zbx=zbx,
+#                            userid=update['userids'][0])
+#         Output.users(datas=result, title=help.users)
+#     zbx.api.logout()
 
 
-@main.command(help=help.hostgroup)
-@click.option('--add',
-              default=False,
-              is_flag=True,
-              help=help.add_hostgroup)
-@click.option('--delete',
-              default=False,
-              is_flag=True,
-              help=help.del_hostgroup)
-@click.option('--name',
-              type=str,
-              multiple=True,
-              default=None,
-              help=help.name_hostgroup)
-@click.option('--gid',
-              type=str,
-              default=None,
-              help=help.id_hostgroup)
-def hostgroup(name: str, add: bool,
-              delete: bool, gid: Union[str, None]):
-    from zbxtools.handlers import HostGroup
-    from zbxtools.tools import ZabbixApi, Output
-    zbx = ZabbixApi()
-    if add:
-        groupname = ' '.join(name)
-        try:
-            create = HostGroup.create(zbx=zbx, groupname=groupname)
-            Output.console.print(
-                "Host Group {} create | groupid {}".format(
-                    groupname, create['groupids'][0]),
-                style=Style(color="blue_violet", bold=True))
-            result = HostGroup.get(zbx=zbx, groupid=create['groupids'][0])
-            Output.groups(datas=result,
-                          title=help.hostgroup)
-        except APIRequestError as err:
-            Output.console.print(
-                err, style=Style(color="pale_violet_red1", bold=True))
-    elif delete:
-        try:
-            result = HostGroup.get(zbx=zbx, groupid=gid)
-            HostGroup.delete(
-                zbx=zbx, groupid=gid)
-            Output.console.print(
-                "Host Group {} delete".format(
-                    result[0]['name']),
-                style=Style(color="dark_violet", bold=True))
-        except APIRequestError:
-            Output.console.print(
-                "Host Group with groupid {} not exists".format(
-                    gid),
-                style=Style(color="pale_violet_red1", bold=True))
-    else:
-        result = HostGroup.get(zbx=zbx, groupid=gid)
-        if result:
-            Output.groups(datas=result,
-                          title=help.hostgroup)
-    zbx.api.logout()
+# @main.command(help=help.users)
+# @click.option('--edit',
+#               default=False,
+#               is_flag=True,
+#               help=help.update_user)
+# @click.option('--unblock',
+#               default=False,
+#               is_flag=True,
+#               help=help.unblock_user)
+# @click.option('--delete',
+#               default=False,
+#               is_flag=True,
+#               help=help.del_user)
+# @click.option('--uid',
+#               type=str,
+#               default=None,
+#               help=help.id_user)
+# @click.option('--gid',
+#               type=str,
+#               default=None,
+#               help=help.ids_usergroup)
+# @click.option('--rid',
+#               type=str,
+#               default=None,
+#               help=help.id_role)
+# @click.option('--username',
+#               type=str,
+#               default=None,
+#               help=help.name_user)
+# def users(username: Union[str, None],
+#           edit: bool, unblock: bool, delete: bool,
+#           uid: Union[str, None],
+#           gid: Union[str, None],
+#           rid: Union[str, None]):
+#     from zbxtools.handlers import Users
+#     from zbxtools.tools import ZabbixApi, Output
+#     zbx = ZabbixApi()
+#     if edit:
+#         update = Users.update(zbx=zbx, username=username,
+#                               userid=uid, usrgrps=gid, roleid=rid)
+#         if update:
+#             result = Users.get(zbx=zbx,
+#                                name=None,
+#                                userid=update['userids'][0])
+#             Output.users(datas=result, title=help.users)
+#     elif unblock:
+#         result = Users.unblock(zbx=zbx, userid=uid)
+#         if result:
+#             Output.console.print(
+#                 "User {} unblock".format(result['userids'][0]),
+#                 style=Style(color="dark_violet", bold=True))
+#             result = Users.get(zbx=zbx, username=username,
+#                                userid=result['userids'][0])
+#             Output.users(datas=result, title=help.users)
+#     elif delete:
+#         result = Users.delete(zbx=zbx, userid=uid)
+#         if result:
+#             Output.console.print(
+#                 "User {} delete".format(result['userids'][0]),
+#                 style=Style(color="dark_violet", bold=True))
+#     else:
+#         result = Users.get(zbx=zbx, username=username, userid=uid)
+#         Output.users(datas=result, title=help.users)
+#     zbx.api.logout()
+
+
+# @main.command(help=help.hostgroup)
+# @click.option('--add',
+#               default=False,
+#               is_flag=True,
+#               help=help.add_hostgroup)
+# @click.option('--delete',
+#               default=False,
+#               is_flag=True,
+#               help=help.del_hostgroup)
+# @click.option('--name',
+#               type=str,
+#               multiple=True,
+#               default=None,
+#               help=help.name_hostgroup)
+# @click.option('--gid',
+#               type=str,
+#               default=None,
+#               help=help.id_hostgroup)
+# def hostgroup(name: str, add: bool,
+#               delete: bool, gid: Union[str, None]):
+#     from zbxtools.handlers import HostGroup
+#     from zbxtools.tools import ZabbixApi, Output
+#     zbx = ZabbixApi()
+#     if add:
+#         groupname = ' '.join(name)
+#         try:
+#             create = HostGroup.create(zbx=zbx, groupname=groupname)
+#             Output.console.print(
+#                 "Host Group {} create | groupid {}".format(
+#                     groupname, create['groupids'][0]),
+#                 style=Style(color="blue_violet", bold=True))
+#             result = HostGroup.get(zbx=zbx, groupid=create['groupids'][0])
+#             Output.groups(datas=result,
+#                           title=help.hostgroup)
+#         except APIRequestError as err:
+#             Output.console.print(
+#                 err, style=Style(color="pale_violet_red1", bold=True))
+#     elif delete:
+#         try:
+#             result = HostGroup.get(zbx=zbx, groupid=gid)
+#             HostGroup.delete(
+#                 zbx=zbx, groupid=gid)
+#             Output.console.print(
+#                 "Host Group {} delete".format(
+#                     result[0]['name']),
+#                 style=Style(color="dark_violet", bold=True))
+#         except APIRequestError:
+#             Output.console.print(
+#                 "Host Group with groupid {} not exists".format(
+#                     gid),
+#                 style=Style(color="pale_violet_red1", bold=True))
+#     else:
+#         result = HostGroup.get(zbx=zbx, groupid=gid)
+#         if result:
+#             Output.groups(datas=result,
+#                           title=help.hostgroup)
+#     zbx.api.logout()
 
 
 @main.command(help=help.hosts)
@@ -306,6 +306,10 @@ def hostgroup(name: str, add: bool,
               default=False,
               is_flag=True,
               help=help.clear_templates)
+@click.option('--macros',
+              default=False,
+              is_flag=True,
+              help=help.macros_info)
 @click.option('--hid',
               type=str,
               default=None,
@@ -339,6 +343,7 @@ def hostgroup(name: str, add: bool,
 def hosts(name: str,
           add: bool, delete: bool, edit: bool,
           type: Union[str, None],
+          macros: Union[str, None],
           hid: Union[str, None],
           gid: Union[tuple, None],
           tid: Union[tuple, None],
@@ -395,9 +400,43 @@ def hosts(name: str,
                 "Invalid params. Host with id {} not exists".format(hid),
                 style=Style(color="pale_violet_red1", bold=True))
     else:
-        result = Host.get(zbx=zbx, hostid=hid)
-        Output.hosts(datas=result)
+        result = Host.get(zbx=zbx, hostid=hid, macros=macros)
+        Output.hosts(datas=result, add_macros=macros)
     zbx.api.logout()
+
+
+@main.command(help=help.macros)
+@click.option('--hid',
+              type=str,
+              default=None,
+              help=help.id_host)
+@click.option('--mid',
+              type=str,
+              default=None,
+              help=help.id_macros)
+@click.option('--value',
+              type=str,
+              default=None,
+              help=help.value_macros)
+def macros(hid, mid, value):
+    from zbxtools.handlers import Macros
+    from zbxtools.tools import ZabbixApi, Output
+    zbx = ZabbixApi()
+    result, title = None, None
+    if (hid or mid) and value is None:
+        result = Macros.get(zbx=zbx, hid=hid, mid=mid)
+        if len(result):
+            title = help.macros_info \
+                if len(result) > 1 else help.macro_info
+    elif mid and value:
+        result = Macros.get(zbx=zbx, mid=mid)
+        if len(result):
+            result = Macros.update(zbx=zbx, mid=mid, value=value)
+            result = Macros.get(zbx=zbx, mid=result)
+            if len(result):
+                title = help.macros_info \
+                    if len(result) > 1 else help.macro_info
+    Output.macros(datas=result, title=title)
 
 
 @main.command(help=help.interface)
@@ -488,67 +527,67 @@ def templates(tid: Union[str, None],
     zbx.api.logout()
 
 
-@main.command(help=help.dashboards)
-def dashboard():
-    from zbxtools.handlers import Dashboards
-    from zbxtools.tools import ZabbixApi, Output
-    zbx = ZabbixApi()
-    result = Dashboards.get(zbx=zbx, dashboardids=None)
-    Output.dashboard(datas=result, title=help.dashboards)
-    zbx.api.logout()
+# @main.command(help=help.dashboards)
+# def dashboard():
+#     from zbxtools.handlers import Dashboards
+#     from zbxtools.tools import ZabbixApi, Output
+#     zbx = ZabbixApi()
+#     result = Dashboards.get(zbx=zbx, dashboardids=None)
+#     Output.dashboard(datas=result, title=help.dashboards)
+#     zbx.api.logout()
 
 
-@main.command(help=help.template_group)
-@click.option('--get',
-              default=False,
-              is_flag=True,
-              help=help.get_template_group)
-@click.option('--add',
-              default=False,
-              is_flag=True,
-              help=help.add_template_group)
-@click.option('--delete',
-              default=False,
-              is_flag=True,
-              help=help.del_hosts)
-@click.option('--name',
-              type=str,
-              default=None,
-              help=help.name_template_group)
-def templategproup(name: str, get: bool, add: bool, delete: bool):
-    from zbxtools.handlers import TemplateGroup
-    from zbxtools.tools import ZabbixApi, Output
-    zbx = ZabbixApi()
-    if get:
-        result = TemplateGroup.get(zbx=zbx, name=name)
-        Output.groups(datas=result, title=help.template_group)
-    elif delete:
-        result = TemplateGroup.get(zbx=zbx, name=name)
-        if isinstance(result, list) and len(result):
-            groupid = int(result[0].get('groupid'))
-            result = TemplateGroup.delete(
-                zbx=zbx, groupid=groupid)
-            Output.console.print(
-                "Template Group {} delete".format(name),
-                style=Style(color="dark_violet", bold=True))
-        else:
-            Output.console.print(
-                "Invalid params. Template Group {} not exists".format(
-                    name),
-                style=Style(color="pale_violet_red1", bold=True))
-    elif add:
-        try:
-            result = TemplateGroup.create(
-                    zbx=zbx,
-                    name=name)
-            Output.console.print(
-                "Template Group {} create".format(
-                    name),
-                style=Style(color="blue_violet", bold=True))
-        except APIRequestError as err:
-            Output.console.print(
-                err, style=Style(color="pale_violet_red1", bold=True))
-    zbx.api.logout()
+# @main.command(help=help.template_group)
+# @click.option('--get',
+#               default=False,
+#               is_flag=True,
+#               help=help.get_template_group)
+# @click.option('--add',
+#               default=False,
+#               is_flag=True,
+#               help=help.add_template_group)
+# @click.option('--delete',
+#               default=False,
+#               is_flag=True,
+#               help=help.del_hosts)
+# @click.option('--name',
+#               type=str,
+#               default=None,
+#               help=help.name_template_group)
+# def templategproup(name: str, get: bool, add: bool, delete: bool):
+#     from zbxtools.handlers import TemplateGroup
+#     from zbxtools.tools import ZabbixApi, Output
+#     zbx = ZabbixApi()
+#     if get:
+#         result = TemplateGroup.get(zbx=zbx, name=name)
+#         Output.groups(datas=result, title=help.template_group)
+#     elif delete:
+#         result = TemplateGroup.get(zbx=zbx, name=name)
+#         if isinstance(result, list) and len(result):
+#             groupid = int(result[0].get('groupid'))
+#             result = TemplateGroup.delete(
+#                 zbx=zbx, groupid=groupid)
+#             Output.console.print(
+#                 "Template Group {} delete".format(name),
+#                 style=Style(color="dark_violet", bold=True))
+#         else:
+#             Output.console.print(
+#                 "Invalid params. Template Group {} not exists".format(
+#                     name),
+#                 style=Style(color="pale_violet_red1", bold=True))
+#     elif add:
+#         try:
+#             result = TemplateGroup.create(
+#                     zbx=zbx,
+#                     name=name)
+#             Output.console.print(
+#                 "Template Group {} create".format(
+#                     name),
+#                 style=Style(color="blue_violet", bold=True))
+#         except APIRequestError as err:
+#             Output.console.print(
+#                 err, style=Style(color="pale_violet_red1", bold=True))
+#     zbx.api.logout()
 
 
 @main.command(help=help.configuration)

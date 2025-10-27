@@ -59,9 +59,13 @@ class Host:
         return params
 
     @staticmethod
-    def get(zbx: ZabbixApi, hostid: Union[str, None] = None):
+    def get(zbx: ZabbixApi,
+            hostid: Union[str, None] = None,
+            macros: Union[bool] = False):
         params = dict(selectInterfaces='extend',
                       selectParentTemplates='extend')
+        if macros:
+            params.update(selectMacros='extend')
         if hostid:
             params.update(filter={"hostid": [hostid]})
         results = zbx.api.host.get(params)

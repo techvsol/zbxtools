@@ -11,3 +11,4 @@ class Macros(BaseModel):
     type: Union[str, None] = ''
     description: Union[str, None] = ''
     config: Union[Dict, None] = ''
+    automatic: Union[str, None] = ''

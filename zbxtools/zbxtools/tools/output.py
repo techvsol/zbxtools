@@ -32,16 +32,21 @@ class Output:
     fields_info = ['ID', 'Name', 'Description', 'Vendor', 'Version']
     console = Console()
 
-    @classmethod
-    def roles(cls, datas: list, title: str):
+    def set_table(cls, title, fields):
         table = Table(title=title,
                       box=box.MARKDOWN,
                       caption='{}'.format(
                         datetime.now().strftime("%Y-%m-%d %X")),
                       header_style='tan')
 
-        for n, field in enumerate(cls.fields_roles):
+        for n, field in enumerate(fields):
             table.add_column(field, style=cls.style[n], justify="left")
+        return table
+
+    @classmethod
+    def roles(cls, datas: list, title: str):
+        table = cls.set_table(cls, title=title,
+                              fields=cls.fields_roles)
 
         cls.console.print()
 
@@ -59,14 +64,8 @@ class Output:
 
     @classmethod
     def users(cls, datas: list, title: str):
-        table = Table(title=title,
-                      box=box.MARKDOWN,
-                      caption='{}'.format(
-                        datetime.now().strftime("%Y-%m-%d %X")),
-                      header_style='tan')
-
-        for n, field in enumerate(cls.fields_users):
-            table.add_column(field, style=cls.style[n], justify="left")
+        table = cls.set_table(cls, title=title,
+                              fields=cls.fields_users)
 
         cls.console.print()
 
@@ -90,14 +89,8 @@ class Output:
 
     @classmethod
     def usrgrps(cls, datas: list, title: str):
-        table = Table(title=title,
-                      box=box.MARKDOWN,
-                      caption='{}'.format(
-                        datetime.now().strftime("%Y-%m-%d %X")),
-                      header_style='tan')
-
-        for n, field in enumerate(cls.fields_usrgrps):
-            table.add_column(field, style=cls.style[n], justify="left")
+        table = cls.set_table(cls, title=title,
+                              fields=cls.fields_usrgrps)
 
         cls.console.print()
 
@@ -113,14 +106,8 @@ class Output:
 
     @classmethod
     def groups(cls, datas: list, title: str):
-        table = Table(title=title,
-                      box=box.MARKDOWN,
-                      caption='{}'.format(
-                        datetime.now().strftime("%Y-%m-%d %X")),
-                      header_style='tan')
-
-        for n, field in enumerate(cls.fields_groups):
-            table.add_column(field, style=cls.style[n], justify="left")
+        table = cls.set_table(cls, title=title,
+                              fields=cls.fields_groups)
 
         cls.console.print()
 
@@ -134,30 +121,29 @@ class Output:
         cls.console.print()
 
     @classmethod
-    def hosts(cls, datas: list):
-        table = Table(title=ClickHelp.hosts,
-                      box=box.MARKDOWN,
-                      caption='{}'.format(
-                        datetime.now().strftime("%Y-%m-%d %X")),
-                      header_style='tan')
+    def hosts(cls, datas: list, add_macros: bool = False):
 
-        for n, field in enumerate(cls.fields_hosts):
-            table.add_column(field, style=cls.style[n], justify="left")
+        if not add_macros:
+            table = cls.set_table(cls, title=ClickHelp.hosts,
+                                  fields=cls.fields_hosts)
 
         cls.console.print()
 
         try:
+            list_macros = []
             for i, data in enumerate(datas):
                 templates = []
                 interfaces = []
-                parent_templates = data.pop('parentTemplates', [])
+                parent_templates: list = data.pop('parentTemplates', [])
+                list_interfaces: list = data.pop('interfaces', [])
+                list_macros: list = data.pop('macros', [])
                 if len(parent_templates):
                     for t in parent_templates:
                         template = Templates(**t)
                         template_info = "{}|{}".format(
                             template.templateid, template.name)
                         templates.append(template_info)
-                list_interfaces = data.pop('interfaces', [])
+
                 if len(list_interfaces):
                     for _i in list_interfaces:
                         interface = Interfaces(**_i)
@@ -183,25 +169,65 @@ class Output:
                                                            type_interface))
                 hosts = Hosts(**data)
                 status = 'ENABLED' if hosts.status == '0' else 'DISABLED'
+                if add_macros:
+                    table = cls.set_table(cls, title=hosts.name,
+                                          fields=cls.fields_hosts)
                 items = [str(i), hosts.hostid, hosts.name, status,
                          ', '.join(interfaces), ', '.join(templates)]
                 table.add_row(*items)
+
+                if add_macros:
+                    cls.console.print(table)
+
+                if len(list_macros):
+                    table = cls.set_table(cls, title="{} {}".format(
+                        "Macros", hosts.name),
+                              fields=cls.fields_macros)
+
+                    for i, data in enumerate(list_macros):
+                        macro = Macros(**data)
+                        items = [str(i), macro.hostmacroid,
+                                 macro.macro, macro.value, macro.description]
+                        table.add_row(*items)
+                    cls.console.print()
+                    cls.console.print(table)
+                    cls.console.print()
+
         except ValidationError as e:
             Console().print(e.errors())
+
+        if not len(list_macros):
+            cls.console.print(table)
+            cls.console.print()
+
+    @classmethod
+    def macros(cls, datas: Union[list, None] = None,
+               title: Union[str, None] = None):
+        if datas is None or not len(datas):
+            return
+
+        table = cls.set_table(cls, title=title,
+                              fields=cls.fields_macros)
+
+        cls.console.print()
+
+        if len(datas):
+            for i, data in enumerate(datas):
+                macro = Macros(**data)
+                items = [str(i),
+                         macro.hostmacroid,
+                         macro.macro,
+                         macro.value,
+                         macro.description]
+                table.add_row(*items)
 
         cls.console.print(table)
         cls.console.print()
 
     @classmethod
     def interface(cls, datas: list, title: str):
-        table = Table(title=title,
-                      box=box.MARKDOWN,
-                      caption='{}'.format(
-                        datetime.now().strftime("%Y-%m-%d %X")),
-                      header_style='tan')
-
-        for n, field in enumerate(cls.fields_interface):
-            table.add_column(field, style=cls.style[n], justify="left")
+        table = cls.set_table(cls, title=title,
+                              fields=cls.fields_interface)
 
         cls.console.print()
         try:
@@ -225,14 +251,8 @@ class Output:
 
     @classmethod
     def dashboard(cls, datas: list, title: str):
-        table = Table(title=title,
-                      box=box.MARKDOWN,
-                      caption='{}'.format(
-                        datetime.now().strftime("%Y-%m-%d %X")),
-                      header_style='tan')
-
-        for n, field in enumerate(cls.fields_dashboard):
-            table.add_column(field, style=cls.style[n], justify="left")
+        table = cls.set_table(cls, title=title,
+                              fields=cls.fields_dashboard)
 
         cls.console.print()
         try:
@@ -251,14 +271,8 @@ class Output:
     def templates(cls, datas: list, title: str,
                   templateid: Union[str, None] = None,
                   extend: bool = False):
-        table = Table(title=title,
-                      box=box.MARKDOWN,
-                      caption='{}'.format(
-                        datetime.now().strftime("%Y-%m-%d %X")),
-                      header_style='tan')
-
-        for n, field in enumerate(cls.fields_templates):
-            table.add_column(field, style=cls.style[n], justify="left")
+        table = cls.set_table(cls, title=title,
+                              fields=cls.fields_templates)
 
         cls.console.print()
         macros = None
@@ -283,16 +297,10 @@ class Output:
             if templateid:
 
                 if extend and isinstance(macros, list) and len(macros):
-                    table = Table(title="{} {} {}".format(
+                    table = cls.set_table(cls, title="{} {} {}".format(
                         "Macros", title.lower(), template.name
-                    ),
-                        box=box.MARKDOWN,
-                        caption='{}'.format(
-                            datetime.now().strftime("%Y-%m-%d %X")),
-                        header_style='tan')
-                    for n, field in enumerate(cls.fields_macros):
-                        table.add_column(field, style=cls.style[n],
-                                         justify="left")
+                    ), fields=cls.fields_macros)
+
                     for i, data in enumerate(macros):
                         macro = Macros(**data)
                         items = [str(i), macro.hostmacroid,
@@ -303,16 +311,11 @@ class Output:
 
                 if extend and isinstance(templates_items, list) \
                         and len(templates_items):
-                    table = Table(title="{} {} {}".format(
+
+                    table = cls.set_table(cls, title="{} {} {}".format(
                         "Items", title.lower(), template.name
-                    ),
-                        box=box.MARKDOWN,
-                        caption='{}'.format(
-                            datetime.now().strftime("%Y-%m-%d %X")),
-                        header_style='tan')
-                    for n, field in enumerate(cls.fields_items):
-                        table.add_column(field, style=cls.style[n],
-                                         justify="left")
+                    ), fields=cls.fields_items)
+
                     for i, data in enumerate(templates_items):
                         data_items = Items(**data)
                         items = [str(i), data_items.name]
@@ -322,26 +325,17 @@ class Output:
 
                 if description:
                     cls.console.print("Description:", description)
-                    cls.console.print()
 
         except ValidationError as e:
             Console().print(e.errors())
 
     @classmethod
     def conf(cls, datas: list, title: str, action: str):
-        table = Table(title=title,
-                      box=box.MARKDOWN,
-                      caption='{}'.format(
-                        datetime.now().strftime("%Y-%m-%d %X")),
-                      header_style='tan')
-
         if action == 'listing':
             fields = cls.fields_listing
         else:
             fields = cls.fields_info
-
-        for n, field in enumerate(fields):
-            table.add_column(field, style=cls.style[n], justify="left")
+        table = cls.set_table(cls, title=title, fields=fields)
 
         cls.console.print()
         try:

@@ -9,5 +9,5 @@ class ConfigDefault(BaseModel):
     port: Union[int, None] = 80
     user: Union[str, None] = 'Admin'
     password: Union[str, None] = 'zabbix'
-    vendor: Union[str, None] = 'KAB'
+    vendor: Union[str, None] = 'TUSUR'
     version: Union[str, None] = '7.*-0'

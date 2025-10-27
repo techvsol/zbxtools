@@ -1,6 +1,6 @@
 
 class ClickHelp:
-    help: str = "Командный интерфейс для zabbix utils"
+    help: str = "Справка по работе с приложением"
     start: str = "Старт приложения"
     #
     usergroup: str = "Группы пользователей"
@@ -42,6 +42,12 @@ class ClickHelp:
     del_hosts: str = "Удаление узла сети"
     name_hosts: str = "Имя узла сети"
     enable_hosts: str = "Включение/отключение узла сети"
+    #
+    macros: str = "Макросы"
+    macro_info: str = "Информация о макросе"
+    macros_info: str = "Информация о макросах"
+    id_macros: str = "Идентификатор макроса"
+    value_macros: str = "Значение макроса"
     #
     interface: str = "Интерфейсы"
     all_interface: str = "Вывести все доступные интерфесы"

@@ -485,10 +485,9 @@ check() {
 
 	printf "${IBlue}\n"
 	echo "#################################### CHECK SRC CODE OK #####################################"
-	
-    printf "${Green}\n"
+	printf "${Color_Off}\n"
+
     popd
-    printf "${Color_Off}\n"
 
 }
 
@@ -496,6 +495,9 @@ check() {
 
 _cmd=$(echo "$1" | tr '[:upper:]' '[:lower:]')
 case $_cmd in
+    "--install" )
+          install $* # Установка
+          ;;
     "hosts" )
           start $* # Старт
           ;;
@@ -512,6 +514,9 @@ case $_cmd in
           start $* # Старт
           ;;
     "roles" )
+          start $* # Старт
+          ;;
+    "macros" )
           start $* # Старт
           ;;
     "interface" )
@@ -531,12 +536,6 @@ case $_cmd in
           ;;
     "conf" )
           start $* # Старт
-          ;;
-    "--version")
-          start $* # Старт
-          ;;
-    "--install" )
-          install $* # Установка
           ;;
     "--remove" )
           remove # Удаление

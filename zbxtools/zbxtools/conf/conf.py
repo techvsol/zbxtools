@@ -58,12 +58,23 @@ env.read_env(env_path.as_posix(),
 zabbix_host: str = env.str("ZABBIX_HOST", default_conf.host)
 zabbix_port: int = env.int("ZABBIX_PORT", default_conf.port)
 zabbix_user: str = env.str("ZABBIX_USER", default_conf.user)
+zabbix_url: str = env.str("ZABBIX_URL", '')
 zabbix_password: str = env.str("ZABBIX_PASSWORD",
                                default_conf.password)
 template_vendor: str = env.str("ZABBIX_TEMPLATE_VENDOR",
                                default_conf.vendor)
 template_version: str = env.str("ZABBIX_TEMPLATE_VERSION",
                                 default_conf.version)
+
+if zabbix_port == 80:
+    zabbix_full_url = zabbix_host
+else:
+    zabbix_full_url = "{}:{}".format(
+        zabbix_host, zabbix_port)
+if len(zabbix_url):
+    zabbix_full_url = "{}/{}".format(
+        zabbix_full_url, zabbix_url)
+
 env.seal()
 
 
@@ -85,7 +96,7 @@ config = Config(
     port=zabbix_port,
     user=zabbix_user,
     password=zabbix_password,
-    url="{}:{}".format(zabbix_host, zabbix_port),
+    url=zabbix_full_url,
     config_dir=conf_path,
     templates_dir=templates_path,
     template_vendor=template_vendor,
