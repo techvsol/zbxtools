@@ -8,7 +8,7 @@ from zabbix_utils.exceptions import APIRequestError
 from .help import ClickHelp as help
 from .. import __doc__ as doc
 from .. import __version__ as version
-from zbxtools.conf import config
+from zbxtools.conf import config as conf
 
 
 @click.group(help=help.help)
@@ -221,63 +221,63 @@ def main() -> None:
 #     zbx.api.logout()
 
 
-# @main.command(help=help.hostgroup)
-# @click.option('--add',
-#               default=False,
-#               is_flag=True,
-#               help=help.add_hostgroup)
-# @click.option('--delete',
-#               default=False,
-#               is_flag=True,
-#               help=help.del_hostgroup)
-# @click.option('--name',
-#               type=str,
-#               multiple=True,
-#               default=None,
-#               help=help.name_hostgroup)
-# @click.option('--gid',
-#               type=str,
-#               default=None,
-#               help=help.id_hostgroup)
-# def hostgroup(name: str, add: bool,
-#               delete: bool, gid: Union[str, None]):
-#     from zbxtools.handlers import HostGroup
-#     from zbxtools.tools import ZabbixApi, Output
-#     zbx = ZabbixApi()
-#     if add:
-#         groupname = ' '.join(name)
-#         try:
-#             create = HostGroup.create(zbx=zbx, groupname=groupname)
-#             Output.console.print(
-#                 "Host Group {} create | groupid {}".format(
-#                     groupname, create['groupids'][0]),
-#                 style=Style(color="blue_violet", bold=True))
-#             result = HostGroup.get(zbx=zbx, groupid=create['groupids'][0])
-#             Output.groups(datas=result,
-#                           title=help.hostgroup)
-#         except APIRequestError as err:
-#             Output.console.print(
-#                 err, style=Style(color="pale_violet_red1", bold=True))
-#     elif delete:
-#         try:
-#             result = HostGroup.get(zbx=zbx, groupid=gid)
-#             HostGroup.delete(
-#                 zbx=zbx, groupid=gid)
-#             Output.console.print(
-#                 "Host Group {} delete".format(
-#                     result[0]['name']),
-#                 style=Style(color="dark_violet", bold=True))
-#         except APIRequestError:
-#             Output.console.print(
-#                 "Host Group with groupid {} not exists".format(
-#                     gid),
-#                 style=Style(color="pale_violet_red1", bold=True))
-#     else:
-#         result = HostGroup.get(zbx=zbx, groupid=gid)
-#         if result:
-#             Output.groups(datas=result,
-#                           title=help.hostgroup)
-#     zbx.api.logout()
+@main.command(help=help.hostgroup)
+@click.option('--add',
+              default=False,
+              is_flag=True,
+              help=help.add_hostgroup)
+@click.option('--delete',
+              default=False,
+              is_flag=True,
+              help=help.del_hostgroup)
+@click.option('--name',
+              type=str,
+              multiple=True,
+              default=None,
+              help=help.name_hostgroup)
+@click.option('--gid',
+              type=str,
+              default=None,
+              help=help.id_hostgroup)
+def hostgroup(name: str, add: bool,
+              delete: bool, gid: Union[str, None]):
+    from zbxtools.handlers import HostGroup
+    from zbxtools.tools import ZabbixApi, Output
+    zbx = ZabbixApi()
+    if add:
+        groupname = ' '.join(name)
+        try:
+            create = HostGroup.create(zbx=zbx, groupname=groupname)
+            Output.console.print(
+                "Host Group {} create | groupid {}".format(
+                    groupname, create['groupids'][0]),
+                style=Style(color="blue_violet", bold=True))
+            result = HostGroup.get(zbx=zbx, groupid=create['groupids'][0])
+            Output.groups(datas=result,
+                          title=help.hostgroup)
+        except APIRequestError as err:
+            Output.console.print(
+                err, style=Style(color="pale_violet_red1", bold=True))
+    elif delete:
+        try:
+            result = HostGroup.get(zbx=zbx, groupid=gid)
+            HostGroup.delete(
+                zbx=zbx, groupid=gid)
+            Output.console.print(
+                "Host Group {} delete".format(
+                    result[0]['name']),
+                style=Style(color="dark_violet", bold=True))
+        except APIRequestError:
+            Output.console.print(
+                "Host Group with groupid {} not exists".format(
+                    gid),
+                style=Style(color="pale_violet_red1", bold=True))
+    else:
+        result = HostGroup.get(zbx=zbx, groupid=gid)
+        if result:
+            Output.groups(datas=result,
+                          title=help.hostgroup)
+    zbx.api.logout()
 
 
 @main.command(help=help.hosts)
@@ -494,7 +494,7 @@ def interface(all: bool, edit: bool,
     zbx.api.logout()
 
 
-@main.command(help=help.get_templates)
+@main.command(help=help.templates)
 @click.option('--tid',
               type=str,
               default=None,
@@ -537,57 +537,57 @@ def templates(tid: Union[str, None],
 #     zbx.api.logout()
 
 
-# @main.command(help=help.template_group)
-# @click.option('--get',
-#               default=False,
-#               is_flag=True,
-#               help=help.get_template_group)
-# @click.option('--add',
-#               default=False,
-#               is_flag=True,
-#               help=help.add_template_group)
-# @click.option('--delete',
-#               default=False,
-#               is_flag=True,
-#               help=help.del_hosts)
-# @click.option('--name',
-#               type=str,
-#               default=None,
-#               help=help.name_template_group)
-# def templategproup(name: str, get: bool, add: bool, delete: bool):
-#     from zbxtools.handlers import TemplateGroup
-#     from zbxtools.tools import ZabbixApi, Output
-#     zbx = ZabbixApi()
-#     if get:
-#         result = TemplateGroup.get(zbx=zbx, name=name)
-#         Output.groups(datas=result, title=help.template_group)
-#     elif delete:
-#         result = TemplateGroup.get(zbx=zbx, name=name)
-#         if isinstance(result, list) and len(result):
-#             groupid = int(result[0].get('groupid'))
-#             result = TemplateGroup.delete(
-#                 zbx=zbx, groupid=groupid)
-#             Output.console.print(
-#                 "Template Group {} delete".format(name),
-#                 style=Style(color="dark_violet", bold=True))
-#         else:
-#             Output.console.print(
-#                 "Invalid params. Template Group {} not exists".format(
-#                     name),
-#                 style=Style(color="pale_violet_red1", bold=True))
-#     elif add:
-#         try:
-#             result = TemplateGroup.create(
-#                     zbx=zbx,
-#                     name=name)
-#             Output.console.print(
-#                 "Template Group {} create".format(
-#                     name),
-#                 style=Style(color="blue_violet", bold=True))
-#         except APIRequestError as err:
-#             Output.console.print(
-#                 err, style=Style(color="pale_violet_red1", bold=True))
-#     zbx.api.logout()
+@main.command(help=help.template_group)
+@click.option('--get',
+              default=False,
+              is_flag=True,
+              help=help.get_template_group)
+@click.option('--add',
+              default=False,
+              is_flag=True,
+              help=help.add_template_group)
+@click.option('--delete',
+              default=False,
+              is_flag=True,
+              help=help.del_hosts)
+@click.option('--name',
+              type=str,
+              default=None,
+              help=help.name_template_group)
+def templategproup(name: str, get: bool, add: bool, delete: bool):
+    from zbxtools.handlers import TemplateGroup
+    from zbxtools.tools import ZabbixApi, Output
+    zbx = ZabbixApi()
+    if get:
+        result = TemplateGroup.get(zbx=zbx, name=name)
+        Output.groups(datas=result, title=help.template_group)
+    elif delete:
+        result = TemplateGroup.get(zbx=zbx, name=name)
+        if isinstance(result, list) and len(result):
+            groupid = int(result[0].get('groupid'))
+            result = TemplateGroup.delete(
+                zbx=zbx, groupid=groupid)
+            Output.console.print(
+                "Template Group {} delete".format(name),
+                style=Style(color="dark_violet", bold=True))
+        else:
+            Output.console.print(
+                "Invalid params. Template Group {} not exists".format(
+                    name),
+                style=Style(color="pale_violet_red1", bold=True))
+    elif add:
+        try:
+            result = TemplateGroup.create(
+                    zbx=zbx,
+                    name=name)
+            Output.console.print(
+                "Template Group {} create".format(
+                    name),
+                style=Style(color="blue_violet", bold=True))
+        except APIRequestError as err:
+            Output.console.print(
+                err, style=Style(color="pale_violet_red1", bold=True))
+    zbx.api.logout()
 
 
 @main.command(help=help.configuration)
@@ -619,13 +619,13 @@ def templates(tid: Union[str, None],
               default="yaml",
               type=click.Choice(["yaml", "json"]),
               help=help.format_export)
-def conf(tid: Union[tuple, None],
+def config(tid: Union[tuple, None],
          format: str, download: bool, upload: bool,
          listing: bool, info: bool, delete: bool):
     from zbxtools.handlers import Templates, Configuration
     from zbxtools.tools import ZabbixApi, Template, Output
     zbx = ZabbixApi()
-    os.chdir(config.templates_dir.as_posix())
+    os.chdir(conf.templates_dir.as_posix())
     if download:
         result = Templates.get(zbx=zbx, templateid=[tid])
         if len(result):
