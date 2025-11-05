@@ -23,6 +23,15 @@ class Templates:
                                   "searchByAny": True,
                                   "searchWildcardsEnabled": True})
         return zbx.api.template.get(params)
+    
+    # @staticmethod
+    # def create(zbx: ZabbixApi, name: str, gtid: str, hname: str, ghid: str):
+    #     params = dict({"name": name,
+    #                    "host": hname,
+    #                    "groups": {"groupid": ghid}})
+    #                 #    "templategroups": [{"groupid": gtid}]})
+    #     print(params)
+    #     return zbx.api.template.create(**params)
 
     @staticmethod
     def delete(zbx: ZabbixApi,

@@ -63,8 +63,10 @@ class ClickHelp:
     templates: str = "Шаблоны"
     get_templates: str = "Информация по шаблонам"
     id_templates: str = "Идентификатор шаблона"
+    name_templates: str = "Имя шаблона"
     extend_templates: str = "Расширенная информация по шаблону"
     search_templates: str = "Поиск шаблона"
+    create_templates: str = "Создание шаблона"
     delete_templates: str = "Удаление шаблона"
     clear_templates: str = "Отключение шаблонов"
     #
@@ -73,6 +75,7 @@ class ClickHelp:
     id_dashboard: str = "Идентификатор панели"
     #
     template_group: str = "Группы шаблонов"
+    id_group_templates: str = "Идентификатор группы шаблона"
     get_template_group: str = "Получение групп шаблонов"
     add_template_group: str = "Добавление группы шаблонов"
     del_template_group: str = "Удаление группы шаблонов"

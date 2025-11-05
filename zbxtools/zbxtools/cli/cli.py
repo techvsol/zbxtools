@@ -499,6 +499,25 @@ def interface(all: bool, edit: bool,
               type=str,
               default=None,
               help=help.id_templates)
+# @click.option('--gtid',
+#               type=str,
+#               default=None,
+#               multiple=True,
+#               help=help.id_group_templates)
+# @click.option('--hname',
+#               type=str,
+#               multiple=True,
+#               default=None,
+#               help=help.name_hosts)
+# @click.option('--ghid',
+#               type=str,
+#               default=None,
+#               help=help.id_hostgroup)
+# @click.option('--name',
+#               type=str,
+#               multiple=True,
+#               default=None,
+#               help=help.name_templates)
 @click.option('--extend',
               default=False,
               is_flag=True,
@@ -507,24 +526,38 @@ def interface(all: bool, edit: bool,
               type=str,
               default=None,
               help=help.search_templates)
+# @click.option('--add',
+#               default=False,
+#               is_flag=True,
+#               help=help.clear_templates)
 @click.option('--delete',
               default=False,
               is_flag=True,
               help=help.delete_templates)
 def templates(tid: Union[str, None],
+            #   gtid: Union[str, None],
+            #   ghid: Union[str, None],
+            #   name: Union[str, None],
+            #   hname: Union[str, None],
               search: Union[str, None],
               extend: bool,
+            #   add: bool,
               delete: bool):
     from zbxtools.handlers import Templates
     from zbxtools.tools import ZabbixApi, Output
     zbx = ZabbixApi()
     result = Templates.get(zbx=zbx, templateid=tid,
                            search=search, extend=extend)
-    Output.templates(datas=result, title=help.template_group,
+    Output.templates(datas=result, title=help.templates,
                      templateid=tid, extend=extend)
+    # if add:
+    #     name = ' '.join(name)
+    #     hname = ' '.join(hname)
+    #     Templates.create(zbx=zbx, name=name, gtid=gtid, hname=hname, ghid=ghid)
+    # elif delete:
     if delete:
         Templates.delete(zbx=zbx, templateid=tid)
-    zbx.api.logout()
+    # zbx.api.logout()
 
 
 # @main.command(help=help.dashboards)
@@ -552,12 +585,14 @@ def templates(tid: Union[str, None],
               help=help.del_hosts)
 @click.option('--name',
               type=str,
+              multiple=True,
               default=None,
               help=help.name_template_group)
 def templategproup(name: str, get: bool, add: bool, delete: bool):
     from zbxtools.handlers import TemplateGroup
     from zbxtools.tools import ZabbixApi, Output
     zbx = ZabbixApi()
+    name = ' '.join(name)
     if get:
         result = TemplateGroup.get(zbx=zbx, name=name)
         Output.groups(datas=result, title=help.template_group)
